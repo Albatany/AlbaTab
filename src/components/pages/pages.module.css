@@ -1,0 +1,623 @@
+/* The pages around the calculator: editorial columns on hairlines, set on the calculator's own grid. */
+
+.prose {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  max-width: 38rem;
+}
+
+.prose > .button {
+  justify-self: start;
+  margin-top: var(--space-2);
+}
+
+.prose > ol {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+
+.prose > ol > li {
+  padding-left: var(--space-2);
+}
+
+.prose > ol > li::marker {
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.after h2,
+.lessons h2 {
+  font-size: clamp(var(--text-2xl), 1.55rem + 1.3vw, var(--text-3xl));
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Home, below the calculator */
+
+.after {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--color-rule);
+}
+
+.why,
+.more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.more {
+  gap: var(--space-8);
+}
+
+.compare {
+  align-self: start;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.compare th,
+.compare td {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-rule);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.compare td,
+.compare thead th {
+  padding-left: var(--space-3);
+  text-align: right;
+}
+
+.compare thead th {
+  color: var(--color-muted);
+  text-align: right;
+}
+
+.compare td {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.compare tbody tr:last-child > * {
+  border-bottom-color: var(--color-ink);
+  font-weight: 700;
+}
+
+.compare tfoot > tr > * {
+  border-bottom: 0;
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.modes > ul {
+  margin-top: var(--space-6);
+}
+
+.modes > ul > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--color-rule);
+}
+
+.modes h3 {
+  font-size: var(--text-xl);
+}
+
+.modes h3 + p {
+  max-width: 34rem;
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+}
+
+.modes h3 > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
+  margin-block: calc(-1 * var(--space-2));
+  text-decoration-color: transparent;
+}
+
+.split {
+  display: grid;
+  gap: var(--space-2);
+  align-content: center;
+}
+
+.split > ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-5);
+  font-size: var(--text-xs);
+}
+
+.split > ul > li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-2);
+}
+
+.split > ul > li > span:first-child {
+  color: var(--color-muted);
+}
+
+.more ul {
+  margin-top: var(--space-4);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.more li {
+  border-top: 1px solid var(--color-rule);
+}
+
+.more li > a {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding-block: var(--space-2);
+  text-decoration-color: transparent;
+}
+
+.more li:last-child > a {
+  font-weight: 600;
+  text-decoration-color: var(--color-accent);
+}
+
+/* Guide and FAQ */
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 46rem;
+}
+
+.intro h1,
+.message h1 {
+  font-size: clamp(var(--text-2xl), 1.4rem + 2.4vw, var(--text-4xl));
+}
+
+.intro p {
+  max-width: 62ch;
+  color: var(--color-muted);
+}
+
+.contents,
+.faqSide nav {
+  font-size: var(--text-sm);
+}
+
+.contents > p {
+  color: var(--color-muted);
+}
+
+.contents > ol,
+.faqSide nav > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+
+.contents a,
+.faqSide nav a {
+  display: flex;
+  align-items: center;
+  min-width: var(--hit);
+  min-height: var(--hit);
+  line-height: 1.35;
+}
+
+.lessons {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.basics > ol {
+  display: grid;
+  gap: 0 var(--space-7);
+  margin-block: var(--space-5) calc(-1 * var(--space-7));
+  counter-reset: step;
+}
+
+/* Heading, text and controls start level with those of the step beside it. */
+.basics > ol > li {
+  display: grid;
+  grid-row: span 3;
+  grid-template: subgrid / 2.25rem minmax(0, 1fr);
+  padding-bottom: var(--space-7);
+  counter-increment: step;
+}
+
+.basics > ol > li::before {
+  content: counter(step);
+  grid-row: 1 / 3;
+  color: var(--color-accent-text);
+  font: 600 var(--text-3xl) / 0.8 var(--font-display);
+  font-variant-numeric: lining-nums;
+}
+
+.basics h3,
+.demo h3 {
+  font: 600 var(--text-base) / 1.4 var(--font-body);
+}
+
+.basics li > p {
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+}
+
+.lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+/* A working copy of the calculator's editor, with the outcome next to it. */
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--space-4);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius);
+}
+
+.demo > header {
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.demo > header > p {
+  max-width: 38rem;
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.demo > header > button {
+  margin-top: var(--space-3);
+}
+
+/* Fields and results under each other in a step of the guide */
+.lines {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.demoEditor,
+.demoResult {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+}
+
+.demoResult {
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--color-rule);
+}
+
+.sums {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.sums > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.sums dt {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sums small {
+  display: block;
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+}
+
+.sums dd {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sums > div[data-total] {
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.end {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  max-width: 38rem;
+}
+
+/* FAQ */
+
+.faqSide {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.search > svg {
+  margin-left: var(--space-3);
+  color: var(--color-muted);
+}
+
+.search > input::-webkit-search-cancel-button {
+  filter: grayscale(1);
+}
+
+.topics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+}
+
+.topics h2 {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-2xl);
+}
+
+.topics details {
+  border-top: 1px solid var(--color-rule);
+}
+
+.topics summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 3.5rem;
+  padding-block: var(--space-3);
+  cursor: pointer;
+  list-style: none;
+}
+
+.topics summary::-webkit-details-marker {
+  display: none;
+}
+
+.topics summary > h3 {
+  font: 600 var(--text-base) / 1.4 var(--font-body);
+}
+
+.topics summary > svg {
+  color: var(--color-muted);
+  transition: transform var(--fast) var(--ease);
+}
+
+.topics details[open] > summary > svg {
+  transform: rotate(180deg);
+}
+
+.topics details > p {
+  max-width: 68ch;
+  padding-bottom: var(--space-4);
+}
+
+/* A receipt someone sent */
+
+.shared {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.sharedReceipt {
+  width: 100%;
+  max-width: var(--receipt);
+}
+
+/* A dead link or an unknown address */
+
+.message {
+  display: grid;
+  grid-template-columns: minmax(0, 38rem);
+  align-content: center;
+  gap: var(--space-4);
+  min-height: 60dvh;
+  padding-block: var(--space-7);
+}
+
+.message p {
+  color: var(--color-muted);
+}
+
+.message > section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.message > section + section {
+  margin-top: var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-rule);
+}
+
+.message h2 {
+  font-size: var(--text-xl);
+}
+
+@media (hover: hover) {
+  .modes h3 > a:hover,
+  .more li > a:hover,
+  .contents a:hover {
+    text-decoration-color: var(--color-accent);
+  }
+
+  .topics summary:hover > h3 {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+}
+
+@media (min-width: 40rem) {
+  .basics > ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .demo {
+    padding: var(--space-5);
+  }
+
+  .demo > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-5);
+  }
+
+  .demo > header > button {
+    grid-area: 1 / 2 / 3;
+    align-self: start;
+    margin: 0;
+  }
+
+  .split > ul {
+    grid-template-columns: var(--cols);
+    gap: 0;
+  }
+
+  .split > ul > li {
+    display: grid;
+    align-content: start;
+    justify-content: start;
+    padding-right: var(--space-1);
+  }
+}
+
+@media (min-width: 56rem) {
+  .modes > ul > li {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-7);
+  }
+}
+
+@media (min-width: 64rem) {
+  .after {
+    gap: var(--space-9);
+    padding-block: var(--space-9);
+  }
+
+  .why {
+    grid-template-columns: minmax(0, 1fr) var(--receipt);
+    gap: var(--space-8);
+  }
+
+  .more {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .page {
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-7) var(--space-8);
+    padding-block: var(--space-7) var(--space-9);
+  }
+
+  .page > .intro {
+    grid-column: 1 / -1;
+  }
+
+  .contents,
+  .faqSide {
+    position: sticky;
+    top: calc(var(--nav) + var(--space-5));
+  }
+
+  .contents > ol,
+  .faqSide nav > ul {
+    display: block;
+  }
+
+  .contents > ol {
+    margin-top: var(--space-2);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .contents a {
+    border-top: 1px solid var(--color-rule);
+    text-decoration-color: transparent;
+  }
+
+  .faq {
+    grid-template-columns: 18rem minmax(0, 1fr);
+  }
+
+  .lessons {
+    gap: var(--space-9);
+  }
+
+  .shared {
+    grid-template-columns: minmax(0, 1fr) var(--receipt);
+    grid-template-rows: auto 1fr;
+    gap: var(--space-5) var(--space-8);
+    align-items: start;
+    padding-block: var(--space-7) var(--space-8);
+  }
+
+  .sharedReceipt {
+    grid-area: 1 / 2 / 3;
+  }
+}
+
+/* Only here is there room for the editor and its outcome side by side. */
+@media (min-width: 80rem) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+  }
+
+  .demo > header {
+    grid-column: 1 / -1;
+  }
+
+  .demoEditor {
+    padding-right: var(--space-6);
+    border-right: 1px solid var(--color-rule);
+  }
+
+  .demoResult {
+    position: sticky;
+    top: var(--nav);
+    align-self: start;
+    margin: 0;
+    padding-left: var(--space-6);
+    border: 0;
+  }
+}

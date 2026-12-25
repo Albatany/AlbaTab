@@ -1,0 +1,4 @@
+# The Vercel CLI uploads this folder as it is and does not read .gitignore.
+/code.md
+.claude
+*.tsbuildinfo

@@ -1,0 +1,290 @@
+/* Hallmark · AlbaTab · shape: app screen · genre: editorial · theme: custom, pinned by the brief (Evening Bistro, Ivory Menu) · nav: edge-aligned seal and text links · footer: seal over one row of links · signature: the belang, zebra stripes as wide as each share · job: use the calculator
+ * Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, gold was on every control; it now marks one action per screen
+ * Hallmark · waive 39b · only the bill total is 70px tall, every other field is 48px · it is the one number the page is for
+ * Hallmark · waive 49b · the wrapping links are whole questions · cut to one line on a phone they would stop being questions
+ * Hallmark · waive 71 · the headings have 48px above and 16px below · the linter also measures the text of closed answers
+ * Hallmark · waive 72 · the text in question is inside a closed fold · it takes no room until the fold opens */
+
+:root {
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), var(--font-jakarta), ui-monospace, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: 3.25rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7.5rem;
+
+  --radius: 3px;
+  --hit: 2.75rem;
+  --nav: 4rem;
+  --bar: 5.25rem;
+  --shell: 77.5rem;
+  --receipt: 26.25rem;
+  --pixel: 4px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 140ms;
+  --slow: 420ms;
+
+  --z-bar: 10;
+  --z-nav: 20;
+  --z-toast: 30;
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0e0f0e;
+  --color-surface: #141614;
+  --color-raised: #1f221f;
+  --color-ink: #f2ede2;
+  --color-muted: #aca698;
+  --color-rule: #2d302b;
+  --color-edge: #7a766b;
+  --color-accent: #c8a96b;
+  --color-accent-hover: #dabf88;
+  --color-accent-ink: #15120b;
+  --color-accent-text: #d3b67a;
+  --color-focus: #ecd5a3;
+  --color-error: #f0a48f;
+  --color-scrim: rgb(5 6 5 / 0.76);
+
+  --stripe-ink: #0a0b0a;
+  --stripe-paper: #f2ede2;
+  --stripe-edge: #7a766b;
+  --seal-face: #f7f3eb;
+  --foil-low: #a5854a;
+  --foil-high: #f0dcae;
+  --foil-line: rgb(179 145 80 / 0.45);
+
+  --paper: #f7f3eb;
+  --paper-ink: #1a1816;
+  --paper-muted: #645d52;
+  --paper-rule: #cfc5b1;
+  --paper-error: #8f3a24;
+  --paper-weave: rgb(120 98 52 / 0.045);
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .13 0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+  --paper-foil: rgb(214 184 122 / 0.34);
+  --paper-foil-low: #94722f;
+  --paper-foil-high: #dcc089;
+  --paper-shadow: rgb(0 0 0 / 0.55);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f8f5ee;
+  --color-surface: #fdfbf6;
+  --color-raised: #ede7da;
+  --color-ink: #1a1816;
+  --color-muted: #625b50;
+  --color-rule: #ded5c3;
+  --color-edge: #877d6c;
+  --color-accent: #b39150;
+  --color-accent-hover: #c3a263;
+  --color-accent-ink: #15120b;
+  --color-accent-text: #75591c;
+  --color-focus: #75591c;
+  --color-error: #96331b;
+  --color-scrim: rgb(26 24 22 / 0.55);
+
+  --stripe-ink: #1a1816;
+  --stripe-paper: #fffdf8;
+  --stripe-edge: #1a1816;
+  --seal-face: #fffdf8;
+  --foil-low: #94722f;
+  --foil-high: #dcc089;
+
+  --paper: #fffdf8;
+  --paper-shadow: rgb(84 66 30 / 0.24);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  overflow-x: clip;
+  scroll-padding-top: calc(var(--nav) + var(--space-5));
+  scrollbar-color: var(--color-edge) transparent;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+body {
+  overflow-x: clip;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font: 400 var(--text-base) / 1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  accent-color: var(--color-accent);
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+img,
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* A finger gets no hover, so a press has to show on its own. */
+:where(a, button, summary):active {
+  opacity: 0.7;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.figure {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* See inOneStep: a new theme or a restored bill appears without a fade. */
+[data-switching] *,
+[data-switching] *::before,
+[data-switching] *::after {
+  transition: none !important;
+}
+
+/* The calculator pins its total to the bottom of small screens. */
+@media (max-width: 63.99rem) {
+  body:has([data-workspace]) {
+    padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 48rem) {
+  .shell {
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,20 @@
+/node_modules/
+/.next/
+/out/
+/coverage/
+
+# Secrets and machine settings
+.env*
+!.env.example
+*.pem
+.vercel
+.claude
+
+# Written by the tools
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.DS_Store
+
+# Private working notes
+/code.md

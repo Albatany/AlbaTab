@@ -1,0 +1,38 @@
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.actions > :first-child {
+  grid-column: 1 / -1;
+  min-height: 3.25rem;
+  font-size: var(--text-base);
+}
+
+.actions > button {
+  padding-inline: var(--space-2);
+}
+
+@media (max-width: 21.9rem) {
+  .actions > :not(:first-child) > svg {
+    display: none;
+  }
+}
+
+/* The PNG is drawn from a flat copy at a fixed width, parked outside the screen. */
+.offscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translateX(-200vw);
+  pointer-events: none;
+}
+
+/* Noise is what a PNG compresses worst; without it the file is a quarter of the size. */
+.frame {
+  --paper-grain: none;
+  width: 30rem;
+  padding: var(--space-6);
+  background: var(--color-bg);
+}

@@ -1,0 +1,15 @@
+.stage {
+  perspective: 70rem;
+}
+
+.card {
+  filter: drop-shadow(0 1rem 1.75rem var(--paper-shadow));
+  transform: rotateX(calc(var(--y, 0) * -3deg)) rotateY(calc(var(--x, 0) * 5deg));
+  transition: transform var(--slow) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transform: none;
+  }
+}

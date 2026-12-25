@@ -1,0 +1,52 @@
+/* The ring is a metal gradient; on the live receipt it turns with the pointer through --x. */
+
+.seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: conic-gradient(
+    from calc(40deg + var(--x, 0) * 70deg),
+    var(--foil-low),
+    var(--foil-high) 12%,
+    var(--foil-low) 30%,
+    var(--foil-high) 56%,
+    var(--foil-low) 74%,
+    var(--foil-high) 90%,
+    var(--foil-low)
+  );
+}
+
+.seal::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  background: var(--seal-face);
+}
+
+.seal > img {
+  position: relative;
+  image-rendering: pixelated;
+}
+
+.seal[data-size="large"] {
+  width: 6.75rem;
+  height: 6.75rem;
+}
+
+.seal[data-size="large"]::before {
+  inset: 2px;
+}
+
+/* A second hairline inside the rim, like a pressed seal. */
+.seal[data-size="large"]::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--foil-line);
+  border-radius: 50%;
+}

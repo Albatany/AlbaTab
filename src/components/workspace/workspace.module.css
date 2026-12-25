@@ -1,0 +1,817 @@
+/* The calculator: hairline sections on the left, the live receipt on the right. */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.editor > header {
+  display: grid;
+  gap: var(--space-3);
+  padding-bottom: var(--space-5);
+}
+
+.editor h1 {
+  font-size: clamp(var(--text-2xl), 1.4rem + 2.4vw, var(--text-4xl));
+}
+
+.editor > header p {
+  max-width: 54ch;
+  color: var(--color-muted);
+}
+
+.side {
+  display: none;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--color-rule);
+}
+
+.section > h2,
+.fold > summary > :first-child {
+  font: 600 var(--text-xl) / 1.12 var(--font-display);
+}
+
+/* People */
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--space-2);
+}
+
+.people input::placeholder {
+  color: var(--color-ink);
+}
+
+.people input:focus::placeholder {
+  color: var(--color-muted);
+}
+
+.people > li > button:only-child {
+  width: 100%;
+  min-height: 3rem;
+  border-style: dashed;
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+}
+
+.paste {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.paste > button {
+  justify-self: start;
+}
+
+/* Modes */
+
+.modes {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.modeTabs {
+  grid-auto-columns: minmax(0, auto);
+}
+
+.modeTabs > button {
+  min-height: 3rem;
+}
+
+.chevron {
+  transition: transform var(--fast) var(--ease);
+}
+
+[aria-expanded="true"] > .chevron,
+details[open] > summary > .chevron {
+  transform: rotate(180deg);
+}
+
+.modeList {
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.modeList button {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-3);
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+  background: transparent;
+  text-align: left;
+}
+
+.modeList button > span {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.modeList button[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.modeList button[aria-pressed="true"] > span {
+  color: inherit;
+}
+
+.modeList button:focus-visible {
+  outline-offset: -2px;
+}
+
+.hint {
+  max-width: 60ch;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.hint > a {
+  color: var(--color-ink);
+}
+
+/* One person per row, in every mode */
+
+.rows {
+  display: grid;
+}
+
+.rows > li {
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-rule);
+}
+
+.rows > li:first-child {
+  border-top: 0;
+}
+
+.who {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.who > span:first-child {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.who small {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+.percent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.percent > .who {
+  grid-column: 1 / -1;
+}
+
+.exact[data-locked] input {
+  color: var(--color-muted);
+}
+
+.weight {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.weight > .who {
+  flex-basis: 100%;
+}
+
+/* Every preset stays as wide as a fingertip. On a narrow phone the free field moves below them. */
+.weight > [role="group"] {
+  flex: 999 1 14rem;
+}
+
+.weight > :last-child {
+  flex: 1 0 6.5rem;
+}
+
+.weight button {
+  min-height: 2.875rem;
+}
+
+.pair {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.either {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+}
+
+.either button {
+  min-width: 3rem;
+  min-height: 2.875rem;
+}
+
+.paid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+}
+
+.rest {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-rule);
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-muted);
+}
+
+.status b {
+  color: var(--color-ink);
+}
+
+.status[data-off] b {
+  color: var(--color-error);
+}
+
+.status > :first-child {
+  flex: 1 1 14rem;
+}
+
+.transfers {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--color-ink);
+}
+
+/* Slider: an ink bar as long as the share, with a square pixel thumb */
+
+.slider {
+  width: 100%;
+  height: var(--hit);
+  margin: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border: 1px solid var(--color-edge);
+  background: linear-gradient(90deg, var(--color-ink) var(--at), var(--color-surface) var(--at));
+}
+
+.slider::-moz-range-track {
+  height: 0.375rem;
+  border: 1px solid var(--color-edge);
+  background: var(--color-surface);
+}
+
+.slider::-moz-range-progress {
+  height: 0.5rem;
+  background: var(--color-ink);
+}
+
+.slider::-webkit-slider-thumb {
+  width: 1rem;
+  height: 1.75rem;
+  margin-top: calc(-0.625rem - 1px);
+  border: 1px solid var(--color-bg);
+  border-radius: 1px;
+  background: var(--color-ink);
+  appearance: none;
+}
+
+.slider::-moz-range-thumb {
+  width: 1rem;
+  height: 1.75rem;
+  border: 1px solid var(--color-bg);
+  border-radius: 1px;
+  background: var(--color-ink);
+}
+
+.slider:disabled {
+  cursor: not-allowed;
+}
+
+.slider:disabled::-webkit-slider-thumb {
+  background: var(--color-muted);
+}
+
+.slider:disabled::-moz-range-thumb {
+  background: var(--color-muted);
+}
+
+/* Dishes */
+
+.items {
+  display: grid;
+}
+
+.items > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--color-rule);
+}
+
+.items > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.items > li > button {
+  justify-self: start;
+}
+
+.itemHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Name and remove on the first line, price and quantity below; one line when there is room. */
+.dish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.75rem var(--hit);
+  gap: var(--space-2) 0;
+}
+
+.dish > :first-child {
+  grid-column: 1 / 3;
+}
+
+.dish > :nth-child(4) {
+  grid-column: 2 / 4;
+  margin-left: var(--space-2);
+}
+
+.itemsFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-rule);
+}
+
+/* On a phone the caption is only worth its line once. */
+@media (max-width: 39.99rem) {
+  .items > li > div[role="group"] > span:first-child {
+    width: 100%;
+  }
+
+  .items > li:not(:first-child) > div[role="group"] > span:first-child {
+    display: none;
+  }
+}
+
+.portions {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.portions > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.portions > li > :first-child {
+  flex: 1 1 2.5rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.portions > li > :last-child {
+  min-width: 6rem;
+  margin-left: auto;
+  text-align: right;
+}
+
+.optOut > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--hit);
+  color: var(--color-muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.optOut > summary::-webkit-details-marker {
+  display: none;
+}
+
+.optRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* Closed rows for everything a simple bill never needs */
+
+.fold {
+  border-top: 1px solid var(--color-rule);
+}
+
+.fold > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--space-4);
+  padding-block: var(--space-4);
+  cursor: pointer;
+  list-style: none;
+}
+
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold > summary > :first-child {
+  grid-area: 1 / 1;
+}
+
+.fold > summary > span {
+  grid-area: 2 / 1;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.fold > summary > svg {
+  grid-area: 1 / 2 / 3;
+  color: var(--color-muted);
+}
+
+.foldBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-2) var(--space-6);
+}
+
+.charges,
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.percentField {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.percentField > button {
+  flex: 1 1 3.5rem;
+  min-height: 3rem;
+  padding-inline: var(--space-1);
+}
+
+.percentField > span {
+  flex: 2 1 7rem;
+}
+
+.fees {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.fees > li {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.plus {
+  display: inline;
+  margin-right: var(--space-1);
+  vertical-align: -2px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--color-rule);
+}
+
+.foot > p {
+  flex: 1 1 16rem;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.foot > p[data-off] {
+  color: var(--color-error);
+}
+
+/* Every currency: the search stays in place, the list scrolls under it */
+
+dialog.currencies {
+  height: min(88dvh, 44rem);
+  padding: 0;
+  overflow: hidden;
+}
+
+dialog.currencies[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.currencyHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.currencyHead > :last-child {
+  grid-column: 1 / -1;
+}
+
+.currencyHead svg {
+  margin-left: var(--space-3);
+  color: var(--color-muted);
+}
+
+.currencyHead > button {
+  margin-right: calc(var(--space-3) * -1);
+}
+
+.currencyHead > button svg {
+  margin: 0;
+}
+
+.currencyHead input::-webkit-search-cancel-button {
+  filter: grayscale(1);
+}
+
+.currencyList {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.currencyList p {
+  padding: var(--space-4) var(--space-4) var(--space-2);
+}
+
+.currencyList button {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-height: var(--hit);
+  padding: var(--space-2) var(--space-4);
+}
+
+/* Phone: the total stays within reach of a thumb */
+
+.bar {
+  position: fixed;
+  z-index: var(--z-bar);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--color-surface);
+}
+
+.bar > :first-child {
+  border-inline: 0;
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: calc(var(--bar) - 1rem);
+}
+
+.barRow p {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+/* Every character of the figures font is 0.6em wide, so a total of any length can be made to fit. */
+.barRow b {
+  font-size: min(var(--text-lg), 100cqi / (var(--length) * 0.605));
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.barRow span {
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  line-height: 1.3;
+}
+
+.barRow button {
+  flex-shrink: 0;
+  min-height: 3rem;
+}
+
+.drawer {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 32rem;
+  max-height: 94dvh;
+  margin-inline: auto;
+  padding: calc(var(--hit) + var(--space-2)) var(--space-4) 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-top: 1px solid var(--color-edge);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  transition: transform var(--slow) var(--ease);
+}
+
+.drawer::backdrop {
+  background: var(--color-scrim);
+}
+
+@starting-style {
+  .drawer[open] {
+    transform: translateY(100%);
+  }
+}
+
+.close {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-3);
+}
+
+.drawerActions {
+  position: sticky;
+  bottom: 0;
+  margin-top: var(--space-5);
+  margin-inline: calc(var(--space-4) * -1);
+  padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-bg);
+}
+
+@media (hover: hover) {
+  .modeList button:hover:not([aria-pressed="true"]) {
+    background: var(--color-raised);
+  }
+
+  .fold > summary:hover > :first-child,
+  .optOut > summary:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+}
+
+@media (min-width: 40rem) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    align-items: center;
+  }
+
+  .pair > :nth-child(3) {
+    grid-column: 2;
+  }
+
+  .percent {
+    grid-template-columns: 9rem minmax(0, 1fr) 7rem auto;
+  }
+
+  .percent > .who {
+    grid-column: 1;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .people {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  }
+
+  .dish {
+    grid-template-columns: minmax(0, 1fr) 11rem auto auto;
+    gap: var(--space-2);
+  }
+
+  .dish > :first-child,
+  .dish > :nth-child(4) {
+    grid-column: auto;
+    margin-left: 0;
+  }
+
+  .dish > :nth-child(2) {
+    order: 1;
+  }
+
+  .fold > summary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto) auto;
+  }
+
+  .fold > summary > span {
+    grid-area: 1 / 2;
+    max-width: 22rem;
+    text-align: right;
+  }
+
+  .fold > summary > svg {
+    grid-area: 1 / 3;
+  }
+
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) var(--receipt);
+    gap: var(--space-8);
+    padding-block: var(--space-7) var(--space-8);
+  }
+
+  .side {
+    display: block;
+  }
+
+  .sticky {
+    position: sticky;
+    top: min(var(--nav) + var(--space-5), 100dvh - var(--h, 0px) - var(--space-5));
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .bar {
+    display: none;
+  }
+}
+
+/* A returning visitor's own bill is read right after hydration; the empty one stays hidden. */
+:global(html[data-saved]) .layout,
+:global(html[data-saved]) .bar {
+  visibility: hidden;
+  animation: show 0s 3s forwards;
+}
+
+:global(html[data-saved]) .editor > header {
+  visibility: visible;
+}
+
+@keyframes show {
+  to {
+    visibility: visible;
+  }
+}

@@ -1,0 +1,128 @@
+/* The guide shows itself being used: a hand works the real controls, one example at a time. */
+
+.stage {
+  position: relative;
+}
+
+.play {
+  min-width: 10.5rem;
+}
+
+/* The step the hand is on stays in full ink, the others step back. */
+
+.steps > li,
+.steps > li > h3,
+.steps > li > p {
+  transition: color var(--slow) var(--ease);
+}
+
+.steps[data-playing] > li:not([data-now]) {
+  color: var(--color-muted);
+}
+
+.steps[data-playing] > li[data-now],
+.steps[data-playing] > li[data-now] > p {
+  color: var(--color-ink);
+}
+
+.steps > li[data-now]::marker {
+  color: var(--color-accent-text);
+  font-weight: 700;
+}
+
+.hand {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  /* What lands on a control is the tip of the finger, not the corner of the drawing. */
+  margin: -12px 0 0 -14px;
+  pointer-events: none;
+  transition: opacity var(--fast) var(--ease);
+}
+
+.hand[data-gone] {
+  opacity: 0;
+}
+
+.hand[data-pressing] > svg {
+  transform: translateY(2px);
+}
+
+.outline {
+  fill: var(--stripe-ink);
+}
+
+.skin {
+  fill: var(--stripe-paper);
+}
+
+.rays {
+  fill: var(--color-accent);
+  opacity: 0;
+}
+
+.hand[data-pressing] .rays {
+  animation: rays 320ms var(--ease);
+}
+
+@keyframes rays {
+  from,
+  40% {
+    opacity: 1;
+  }
+}
+
+/* The four steps work as a small calculator: each has its own live part. */
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+.live {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  color: var(--color-ink);
+}
+
+/* The receipt feeds out of a slot as the bill fills up, and the hand pulls out the last of it. */
+
+.slot {
+  position: relative;
+  padding-inline: var(--space-2);
+  /* Hides what is still inside, but not the shadow around the rest. */
+  clip-path: inset(0 -2rem -2rem);
+  filter: drop-shadow(0 0.25rem 0.75rem var(--paper-shadow));
+}
+
+.slot::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--color-ink);
+  box-shadow: 0 1px 6px var(--paper-shadow);
+}
+
+.slot > .slip {
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) var(--space-6);
+  transition: transform 700ms var(--ease);
+}
+
+.slot[data-out="names"] > .slip {
+  transform: translateY(-45%);
+}
+
+.slot[data-out="stripes"] > .slip {
+  transform: translateY(-25%);
+}

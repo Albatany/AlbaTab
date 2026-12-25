@@ -1,0 +1,23 @@
+/* The same gradient five times, each nudged by whole art pixels, draws a stepped zebra stripe. Each
+   layer reaches under the ones above it, and the border's colour lies under them all, so no seam
+   shows on a screen where an art pixel is not a whole number of screen pixels.
+   Every layer states its own size and repeat: the PNG export drops values that CSS would reuse. */
+
+.belang {
+  --belang: linear-gradient(var(--stripe-paper), var(--stripe-paper));
+  --p: var(--pixel);
+  --w: calc(100% + 2 * var(--p));
+  display: block;
+  height: calc(6 * var(--p) + 2px);
+  border: 1px solid var(--stripe-edge);
+  background:
+    var(--belang) 0 0 / var(--w) var(--p) no-repeat,
+    var(--belang) calc(-1 * var(--p)) 0 / var(--w) calc(2 * var(--p)) no-repeat,
+    var(--belang) calc(-2 * var(--p)) 0 / var(--w) calc(4 * var(--p)) no-repeat,
+    var(--belang) calc(-1 * var(--p)) 0 / var(--w) calc(5 * var(--p)) no-repeat,
+    var(--belang) 0 0 / var(--w) 100% no-repeat var(--stripe-edge);
+}
+
+.belang[data-size="thin"] {
+  --p: 2px;
+}

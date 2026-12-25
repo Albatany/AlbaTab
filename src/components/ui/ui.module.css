@@ -1,0 +1,524 @@
+/* Controls shared by every screen. Selected means inverted: ink becomes ground, like a stripe. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--hit);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn[data-kind="primary"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.btn[data-kind="text"] {
+  padding-inline: var(--space-2);
+  margin-inline: calc(var(--space-2) * -1);
+  border-color: transparent;
+  color: var(--color-muted);
+}
+
+.btn[data-kind="danger"] {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--hit);
+  height: var(--hit);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-muted);
+  transition:
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.icon[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.icon:active {
+  transform: translateY(1px);
+}
+
+.icon:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Chips: one choice each, wrap freely. */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  min-width: var(--hit);
+  min-height: var(--hit);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.chip > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.chip:active {
+  transform: translateY(1px);
+}
+
+/* Segmented control: one row, one choice. */
+
+.seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(min-content, 1fr);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius);
+}
+
+.seg > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: calc(var(--hit) - 2px);
+  padding: var(--space-1);
+  border: 0;
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  transition:
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.seg > button + button {
+  border-left: 1px solid var(--color-edge);
+}
+
+.seg > button[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.seg > button:focus-visible {
+  position: relative;
+}
+
+.seg[data-size="fit"] {
+  width: fit-content;
+}
+
+.seg[data-size="fit"] > button {
+  padding-inline: var(--space-3);
+}
+
+/* Fields */
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.label {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
+.help {
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 3rem;
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.box:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -1px;
+}
+
+.box > span {
+  padding-left: var(--space-3);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.box > span:last-child {
+  padding: 0 var(--space-3) 0 0;
+}
+
+.box > input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.875rem;
+  padding: 0 var(--space-3);
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+
+.box > span + input {
+  padding-left: var(--space-2);
+}
+
+.box[data-figure] > input {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.box[data-figure] > input::placeholder {
+  font-family: var(--font-body);
+}
+
+/* The bill total: the one big number people type. */
+
+.box[data-size="big"] {
+  min-height: 4.5rem;
+}
+
+.box[data-size="big"] > input {
+  min-height: 4.375rem;
+  font-size: clamp(var(--text-xl), 8vw, var(--text-3xl));
+  font-weight: 600;
+}
+
+.box[data-size="big"] > span {
+  font-size: var(--text-lg);
+}
+
+.input {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.input:focus-visible {
+  outline-offset: -1px;
+}
+
+textarea.input {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.select {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+.select > :first-child {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-7) var(--space-2) var(--space-3);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  text-align: left;
+  appearance: none;
+  text-overflow: ellipsis;
+}
+
+.select > :first-child:focus-visible {
+  outline-offset: -1px;
+}
+
+.select > svg {
+  position: absolute;
+  right: var(--space-3);
+  align-self: center;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.stepper > input {
+  width: 2.25rem;
+  min-height: 2.625rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  text-align: center;
+}
+
+.stepper > input:focus-visible {
+  outline-offset: -2px;
+}
+
+/* A checkbox drawn as a switch; the knob slides, the track inverts. */
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--hit);
+  cursor: pointer;
+}
+
+.switch > input {
+  position: relative;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 1.5rem;
+  margin: 0;
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  appearance: none;
+  cursor: pointer;
+}
+
+.switch > input::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 1rem;
+  border-radius: 1px;
+  background: var(--color-muted);
+  transition: transform var(--fast) var(--ease);
+}
+
+.switch > input:checked {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+}
+
+.switch > input:checked::before {
+  background: var(--color-bg);
+  transform: translateX(1.25rem);
+}
+
+/* Dialogs */
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(100% - 2 * var(--space-4), 28rem);
+  max-width: none;
+  height: fit-content;
+  max-height: min(88dvh, 44rem);
+  margin: auto;
+  padding: var(--space-5);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  opacity: 1;
+  transition:
+    opacity var(--fast) var(--ease),
+    transform var(--slow) var(--ease);
+}
+
+.dialog::backdrop {
+  background: var(--color-scrim);
+}
+
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+}
+
+.dialog h2 {
+  font-size: var(--text-xl);
+}
+
+.dialog h2 + p {
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 29.99rem) {
+  .actions > .btn {
+    flex: 1 1 auto;
+    padding-inline: var(--space-3);
+  }
+}
+
+/* Toast */
+
+.toast {
+  position: fixed;
+  z-index: var(--z-toast);
+  right: var(--space-4);
+  bottom: calc(var(--bar) + env(safe-area-inset-bottom) + var(--space-3));
+  left: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius);
+  background: var(--color-ink);
+  color: var(--color-bg);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  animation: rise var(--slow) var(--ease);
+}
+
+.toast > p {
+  padding-block: var(--space-2);
+}
+
+.toast a,
+.toast button {
+  color: inherit;
+}
+
+.toast .btn {
+  flex-shrink: 0;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.toast :focus-visible {
+  outline-color: var(--color-bg);
+  outline-offset: -3px;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(var(--space-4));
+  }
+}
+
+@media (min-width: 64rem) {
+  .toast {
+    bottom: var(--space-5);
+  }
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled) {
+    background: var(--color-raised);
+  }
+
+  .btn[data-kind="primary"]:hover:not(:disabled) {
+    border-color: var(--color-accent-hover);
+    background: var(--color-accent-hover);
+  }
+
+  .btn[data-kind="text"]:hover:not(:disabled) {
+    color: var(--color-ink);
+  }
+
+  .icon:hover:not(:disabled, [aria-pressed="true"]) {
+    background: var(--color-raised);
+    color: var(--color-ink);
+  }
+
+  .chip:hover:not([aria-pressed="true"]),
+  .seg > button:hover:not([aria-pressed="true"]) {
+    background: var(--color-raised);
+  }
+
+  .toast .btn:hover {
+    background: transparent;
+    text-decoration-thickness: 2px;
+  }
+
+  .toast .icon:hover {
+    background: transparent;
+  }
+}
