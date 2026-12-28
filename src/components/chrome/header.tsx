@@ -9,7 +9,7 @@ export function Header({ locale }: { locale: Locale }) {
   return (
     <header className={s.header}>
       <div className={`shell ${s.bar}`}>
-        <Link href={localePath(locale, "/")} className={s.brand}>
+        <Link href={localePath(locale, "/")} className={s.brand} transitionTypes={["back"]}>
           <Seal />
           <b>AlbaTab</b>
           <span>{t.nav.tagline}</span>

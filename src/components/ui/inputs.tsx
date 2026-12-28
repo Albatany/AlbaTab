@@ -12,6 +12,7 @@ import {
   parseMoney,
 } from "@/lib/calculator/money";
 import type { CurrencyCode } from "@/lib/calculator/types";
+import { slide } from "./motion";
 import u from "./ui.module.css";
 
 interface MoneyProps {
@@ -237,7 +238,13 @@ export function Segmented<T extends string>({
   fit?: boolean;
 }) {
   return (
-    <div className={u.seg} role="group" aria-label={label} data-size={fit ? "fit" : undefined}>
+    <div
+      ref={slide}
+      className={u.seg}
+      role="group"
+      aria-label={label}
+      data-size={fit ? "fit" : undefined}
+    >
       {options.map(([key, text]) => (
         <button key={key} type="button" aria-pressed={key === value} onClick={() => onChange(key)}>
           {text}

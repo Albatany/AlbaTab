@@ -1,9 +1,10 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSyncExternalStore, type ReactNode } from "react";
+import { useSyncExternalStore, ViewTransition, type MouseEvent, type ReactNode } from "react";
+import { Pixel } from "@/components/brand/pixel";
+import { still } from "@/components/ui/motion";
 import u from "@/components/ui/ui.module.css";
 import { getDict, LANG_KEY, localePath, THEME_KEY, type Locale } from "@/lib/i18n";
 import flagEn from "./flag-gb.webp";
@@ -24,6 +25,9 @@ function remember(key: string, value: string) {
   } catch {}
 }
 
+/** Where a page sits in the menu, with the calculator before the first link. */
+const place = (path: string) => ["tutorial", "faq"].indexOf(path.split("/").pop() ?? "");
+
 export function NavLink({
   href,
   wide,
@@ -34,18 +38,28 @@ export function NavLink({
   wide?: boolean;
   children: ReactNode;
 }) {
-  const current = usePathname() === href;
+  const path = usePathname();
+  const current = path === href;
   return (
     <Link
       href={href}
       className={s.link}
       data-wide={wide || undefined}
       aria-current={current ? "page" : undefined}
+      transitionTypes={[place(href) < place(path) ? "back" : "forward"]}
     >
       {children}
+      {/* One line for the whole menu: it slides from the old page's link to the new one's. */}
+      {current && (
+        <ViewTransition name="nav-line" share="nav-line" default="none">
+          <span className={s.line} />
+        </ViewTransition>
+      )}
     </Link>
   );
 }
+
+let latest: ViewTransition;
 
 const themeOf = () => (document.documentElement.dataset.theme as Theme) ?? "dark";
 
@@ -63,12 +77,27 @@ export function Controls({ locale }: { locale: Locale }) {
   // The 404 page has no address of its own, so its switch leads home.
   const bare = path === "/_not-found" ? "/" : locale === "en" ? path.slice(3) || "/" : path;
 
-  function flip() {
+  function flip(event: MouseEvent<HTMLButtonElement>) {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    inOneStep((page) => {
-      page.theme = next;
-    });
+    const change = () =>
+      inOneStep((page) => {
+        page.theme = next;
+      });
     remember(THEME_KEY, next);
+    if (!document.startViewTransition || still()) return change();
+
+    // The new theme spreads from the button, see globals.css.
+    const { dataset, style } = document.documentElement;
+    const box = event.currentTarget.getBoundingClientRect();
+    const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
+    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    style.setProperty("--spread", `${x}px ${y}px`);
+    style.setProperty("--reach", `${reach}px`);
+    dataset.spreading = "";
+    const spread = document.startViewTransition(change);
+    // Pressed again on the way, only the last one tidies up.
+    latest = spread;
+    spread.finished.finally(() => latest === spread && delete dataset.spreading);
   }
 
   return (
@@ -100,8 +129,12 @@ export function Controls({ locale }: { locale: Locale }) {
         aria-label={theme === "dark" ? t.nav.toLight : t.nav.toDark}
         onClick={flip}
       >
-        <Sun size={20} className={s.sun} />
-        <Moon size={20} className={s.moon} />
+        <span className={s.sun}>
+          <Pixel name="sun" />
+        </span>
+        <span className={s.moon}>
+          <Pixel name="moon" />
+        </span>
       </button>
       <meta name="theme-color" content={BARS[theme]} />
     </div>

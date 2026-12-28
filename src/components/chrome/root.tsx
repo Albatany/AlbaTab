@@ -22,7 +22,14 @@ if(s.getItem("${LANG_KEY}")==="en"&&!/^\\/en(\\/|$)/.test(location.pathname))loc
 /** The whole document. Each language has its own root layout so `lang` is right in the HTML. */
 export function Root({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
-    <html lang={locale} data-theme="dark" className={fonts} suppressHydrationWarning>
+    // React leaves the window out of a page change unless it is named here, see Page.
+    <html
+      lang={locale}
+      data-theme="dark"
+      className={fonts}
+      style={{ viewTransitionName: "root" }}
+      suppressHydrationWarning
+    >
       <body>
         <script dangerouslySetInnerHTML={{ __html: boot(locale) }} />
         <a className={s.skip} href="#content">

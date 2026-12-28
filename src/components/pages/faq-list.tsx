@@ -3,10 +3,20 @@
 import { ChevronDown, Search } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Pixel, type Drawing } from "@/components/brand/pixel";
+import { flow } from "@/components/ui/motion";
 import u from "@/components/ui/ui.module.css";
 import type { Question, Topic } from "@/content/faq";
 import { getDict, localePath, type Locale } from "@/lib/i18n";
 import s from "./pages.module.css";
+
+const DRAWINGS: Record<string, Drawing> = {
+  data: "lock",
+  pajak: "charges",
+  cara: "equal",
+  pembulatan: "coins",
+  berbagi: "phone",
+};
 
 const letters = (text: string) => text.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "");
 
@@ -66,10 +76,13 @@ export function FaqList({ topics, locale }: { topics: Topic[]; locale: Locale })
         </nav>
       </div>
 
-      <div className={s.topics}>
+      <div ref={flow} className={s.topics}>
         {topics.map((topic, i) => (
-          <section key={topic.id} id={topic.id} hidden={!shown[i].length}>
-            <h2>{topic.title}</h2>
+          <section key={topic.id} ref={flow} id={topic.id} hidden={!shown[i].length}>
+            <h2>
+              <Pixel name={DRAWINGS[topic.id]} />
+              {topic.title}
+            </h2>
             {topic.questions.map((question) => (
               <details key={question.id} id={question.id} hidden={!shown[i].includes(question.id)}>
                 <summary>

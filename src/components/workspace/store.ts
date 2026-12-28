@@ -13,10 +13,12 @@ interface State {
   saveFailed: boolean;
   /** Why the previous bill is gone, until the workspace has told the user. */
   notice: "expired" | "corrupt" | null;
+  /** False for the empty bill from the server, until the visitor's own has been read. */
+  ready: boolean;
 }
 
 /** What the server renders, so hydration always matches. The real bill is read right after. */
-const SERVER: State = { bill: createBill(), saveFailed: false, notice: null };
+const SERVER: State = { bill: createBill(), saveFailed: false, notice: null, ready: false };
 
 let state = SERVER;
 let started = false;
@@ -60,8 +62,8 @@ function touch() {
 function restore() {
   const found = loadBill(storage, Date.now());
   lastActive = Date.now();
-  if (found.status === "ok") set({ bill: found.bill });
-  else set({ bill: createBill(today()), notice: found.status === "empty" ? null : found.status });
+  const notice = found.status === "expired" || found.status === "corrupt" ? found.status : null;
+  set({ bill: found.status === "ok" ? found.bill : createBill(today()), notice, ready: true });
   return found.status;
 }
 
@@ -89,6 +91,8 @@ function start() {
 }
 
 export function updateBill(change: (bill: Bill) => Bill) {
+  // Someone can type before the saved bill is read. What they type belongs on top of it.
+  start();
   const bill = change(state.bill);
   if (bill === state.bill) return;
   dropUndo();
@@ -128,9 +132,10 @@ function subscribe(listener: () => void) {
   return () => void listeners.delete(listener);
 }
 
-export const useWorkspace = () =>
-  useSyncExternalStore(
-    subscribe,
-    () => state,
-    () => SERVER,
-  );
+/** Reads the saved bill the first time it is asked for, so a page never opens with an empty one. */
+function current() {
+  start();
+  return state;
+}
+
+export const useWorkspace = () => useSyncExternalStore(subscribe, current, () => SERVER);

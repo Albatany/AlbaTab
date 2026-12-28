@@ -1,7 +1,11 @@
 "use client";
 
 import type { PointerEvent, ReactNode } from "react";
+import { flow } from "@/components/ui/motion";
 import s from "./tilt.module.css";
+
+/** Lines on the receipt make room for new ones. */
+const paper = (card: HTMLElement | null) => flow(card?.firstElementChild as HTMLElement | null);
 
 /** Leans the receipt towards a mouse pointer and lets light run over its foil. Touch stays flat. */
 export function Tilt({ children }: { children: ReactNode }) {
@@ -19,7 +23,9 @@ export function Tilt({ children }: { children: ReactNode }) {
       onPointerMove={lean}
       onPointerLeave={(event) => event.currentTarget.removeAttribute("style")}
     >
-      <div className={s.card}>{children}</div>
+      <div ref={paper} className={s.card}>
+        {children}
+      </div>
     </div>
   );
 }

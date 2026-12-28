@@ -1,7 +1,7 @@
+import { GlidingAmount, GlidingBelang } from "@/components/brand/glide";
 import { chargeLines, noteOf, personName } from "@/lib/bill/summary";
 import type { Bill, BillResult } from "@/lib/calculator/types";
 import type { Dict } from "@/lib/i18n";
-import { GlidingAmount, GlidingBelang } from "./glide";
 import s from "./pages.module.css";
 
 /** What an example comes to: the total, the stripes and everyone's share. */

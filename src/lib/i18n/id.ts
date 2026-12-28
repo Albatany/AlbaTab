@@ -232,7 +232,7 @@ export const id = {
     empty: "Isi total tagihan, nanti pembagiannya muncul di sini.",
     emptyItems: "Isi menu dan harganya, nanti pembagiannya muncul di sini.",
     all: "semua",
-    thanks: "Terima kasih, sampai makan bareng lagi.",
+    thanks: "Terima kasih, sampai split bareng lagi!",
     stripes: "Lebar tiap belang mengikuti besar bagian.",
   },
   actions: {

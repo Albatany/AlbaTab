@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Belang } from "@/components/brand/belang";
+import { Pixel } from "@/components/brand/pixel";
 import u from "@/components/ui/ui.module.css";
 import { Workspace } from "@/components/workspace/workspace";
 import { faq } from "@/content/faq";
@@ -42,7 +43,10 @@ export function Home({ locale }: { locale: Locale }) {
         <div className={s.after}>
           <section className={s.why}>
             <div className={s.prose}>
-              <h2>{why.title}</h2>
+              <h2>
+                <Pixel name="note" />
+                {why.title}
+              </h2>
               {why.text.map((text) => (
                 <p key={text}>{text}</p>
               ))}
@@ -59,6 +63,7 @@ export function Home({ locale }: { locale: Locale }) {
               {MODES.map((mode) => (
                 <li key={mode}>
                   <div>
+                    <Pixel name={mode} />
                     <h3>
                       <Link href={`${guidePath}#${mode}`}>{t.mode.names[mode]}</Link>
                     </h3>
@@ -72,14 +77,20 @@ export function Home({ locale }: { locale: Locale }) {
 
           <section className={s.more}>
             <div className={s.prose}>
-              <h2>{guide.title}</h2>
+              <h2>
+                <Pixel name="book" />
+                {guide.title}
+              </h2>
               <p>{guide.text}</p>
               <Link className={`${u.btn} ${s.button}`} href={guidePath}>
                 {guide.link}
               </Link>
             </div>
             <div>
-              <h2>{ask.title}</h2>
+              <h2>
+                <Pixel name="ask" />
+                {ask.title}
+              </h2>
               <ul>
                 {questions.map((question) => (
                   <li key={question.id}>

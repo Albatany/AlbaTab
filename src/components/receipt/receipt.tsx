@@ -10,12 +10,14 @@ import {
 import { formatMoney } from "@/lib/calculator/money";
 import type { Bill, BillResult } from "@/lib/calculator/types";
 import type { Dict } from "@/lib/i18n";
-import { Belang } from "@/components/brand/belang";
+import { GlidingAmount, GlidingBelang } from "@/components/brand/glide";
+import { Pixel } from "@/components/brand/pixel";
 import { Seal } from "@/components/brand/seal";
 import s from "./receipt.module.css";
 
 /**
- * The printed bill. No state and no effects, so the server, the workspace and the PNG share it.
+ * The printed bill, shared by the server, the workspace and the PNG. Only its total and its stripes
+ * move, and never on a fresh copy, so what goes into the PNG is final from the start.
  * `short` leaves out what each person ordered.
  */
 export function Receipt({
@@ -63,15 +65,20 @@ export function Receipt({
         ))}
         <div className={s.total}>
           <dt>{t.receipt.total}</dt>
-          <dd>{money(result.grandTotal)}</dd>
+          <dd>
+            <GlidingAmount value={result.grandTotal} currency={bill.currency} />
+          </dd>
         </div>
       </dl>
 
       {empty ? (
-        <p className={s.empty}>{bill.mode === "items" ? t.receipt.emptyItems : t.receipt.empty}</p>
+        <p className={s.empty}>
+          <Pixel name="plate" scale={3} />
+          {bill.mode === "items" ? t.receipt.emptyItems : t.receipt.empty}
+        </p>
       ) : (
         <>
-          <Belang shares={result.people.map((p) => p.share)} />
+          <GlidingBelang shares={result.people.map((p) => p.share)} />
 
           <section className={s.block}>
             <h3>{t.receipt.each}</h3>
@@ -173,7 +180,7 @@ export function Receipt({
 
       <footer className={s.foot}>
         <p>{t.receipt.thanks}</p>
-        <p>albatab.vercel.app</p>
+        <p>© Albatany 2026</p>
       </footer>
     </article>
   );

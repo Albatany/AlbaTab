@@ -116,11 +116,19 @@
   border-top: 1px solid var(--color-rule);
 }
 
+.modes > ul > li > :first-child {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-3);
+}
+
 .modes h3 {
   font-size: var(--text-xl);
 }
 
 .modes h3 + p {
+  grid-column: 1 / -1;
   max-width: 34rem;
   margin-top: var(--space-2);
   color: var(--color-muted);
@@ -138,6 +146,23 @@
   display: grid;
   gap: var(--space-2);
   align-content: center;
+}
+
+/* Each stripe is drawn by scrolling, where the browser can tie the two together. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .split > :first-child {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 32%;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
 }
 
 .split > ul {
@@ -276,10 +301,9 @@
   gap: var(--space-5);
 }
 
-/* A working copy of the calculator's editor, with the outcome next to it. */
+/* A working copy of the calculator's editor, with the outcome next to it. Not a grid: Safari lays out
+   grids inside grids again at every level, and here that took it seconds. */
 .demo {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
   padding: var(--space-4);
   border: 1px solid var(--color-edge);
   border-radius: var(--radius);
@@ -416,7 +440,7 @@
 
 .topics summary > svg {
   color: var(--color-muted);
-  transition: transform var(--fast) var(--ease);
+  transition: transform var(--glide);
 }
 
 .topics details[open] > summary > svg {
@@ -600,19 +624,23 @@
 /* Only here is there room for the editor and its outcome side by side. */
 @media (min-width: 80rem) {
   .demo {
-    grid-template-columns: minmax(0, 1fr) 17rem;
+    display: flex;
+    flex-wrap: wrap;
   }
 
   .demo > header {
-    grid-column: 1 / -1;
+    flex: 0 0 100%;
   }
 
   .demoEditor {
+    flex: 1;
+    min-width: 0;
     padding-right: var(--space-6);
     border-right: 1px solid var(--color-rule);
   }
 
   .demoResult {
+    flex: 0 0 17rem;
     position: sticky;
     top: var(--nav);
     align-self: start;

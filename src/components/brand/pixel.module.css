@@ -1,0 +1,60 @@
+/* Pixel drawings on a 16x16 grid, shown at whole multiples so every art pixel stays square. */
+
+.pixel {
+  flex-shrink: 0;
+  overflow: visible;
+  fill: none;
+  shape-rendering: crispEdges;
+}
+
+.ink,
+.faint {
+  stroke: currentColor;
+}
+
+.faint {
+  stroke-opacity: 0.45;
+}
+
+.gold {
+  stroke: var(--color-accent);
+}
+
+.lit {
+  stroke: var(--foil-high);
+}
+
+.shade {
+  stroke: var(--foil-low);
+}
+
+.print {
+  stroke: var(--color-accent-ink);
+}
+
+/* One small jump in whole art pixels when its row opens, or under a mouse. */
+
+details[open] > summary .pixel {
+  animation: hop 320ms steps(1);
+}
+
+@media (hover: hover) {
+  :where(summary, button, a):hover .pixel {
+    animation: hop 320ms steps(1);
+  }
+}
+
+@keyframes hop {
+  0%,
+  50% {
+    transform: translateY(-2px);
+  }
+
+  25% {
+    transform: translateY(-4px);
+  }
+
+  75% {
+    transform: none;
+  }
+}

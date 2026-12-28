@@ -3,6 +3,7 @@
 import { ChevronDown, Plus } from "lucide-react";
 import { useState } from "react";
 import { Chip, DecimalInput, MoneyInput, Segmented, Select } from "@/components/ui/inputs";
+import { flow } from "@/components/ui/motion";
 import u from "@/components/ui/ui.module.css";
 import { MAX_FEES, nextId } from "@/lib/bill/state";
 import { formatPercent } from "@/lib/bill/summary";
@@ -93,7 +94,7 @@ export function ChargesEditor({ bill, result, t, update }: EditorProps) {
     update((b) => ({ ...b, fees: b.fees.map((f) => (f.id === id ? { ...f, ...change } : f)) }));
 
   return (
-    <div className={s.charges}>
+    <div ref={flow} className={s.charges}>
       <ServiceField bill={bill} t={t} update={update} />
       <TaxField bill={bill} t={t} update={update} />
 
@@ -276,12 +277,14 @@ export function chargesSummary({ bill, result, t }: Omit<EditorProps, "update">)
 
 /** A closed row that says what is inside it. */
 export function Fold({
+  icon,
   title,
   value,
   startOpen = false,
   heading: Heading = "h2",
   children,
 }: {
+  icon: React.ReactNode;
   title: string;
   value: string;
   startOpen?: boolean;
@@ -299,11 +302,14 @@ export function Fold({
       }}
     >
       <summary>
+        {icon}
         <Heading>{title}</Heading>
         <span>{value}</span>
         <ChevronDown size={18} className={s.chevron} />
       </summary>
-      <div className={s.foldBody}>{children}</div>
+      <div ref={flow} className={s.foldBody}>
+        {children}
+      </div>
     </details>
   );
 }

@@ -231,7 +231,7 @@ export const en: Dict = {
     empty: "Enter the bill total and the split shows up here.",
     emptyItems: "Enter dishes and prices and the split shows up here.",
     all: "everyone",
-    thanks: "Thank you, see you at the next table.",
+    thanks: "Thank you, see you at the next split!",
     stripes: "Each stripe is as wide as that share.",
   },
   actions: {

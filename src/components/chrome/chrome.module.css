@@ -13,6 +13,14 @@
   clip-path: inset(50%);
 }
 
+/* See Page: always in the window, never in the way. */
+.turn {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
 .header {
   position: sticky;
   z-index: var(--z-nav);
@@ -56,6 +64,7 @@
 }
 
 .link {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: var(--hit);
@@ -66,11 +75,11 @@
   text-decoration: none;
 }
 
-.link[aria-current] {
-  text-decoration: underline;
-  text-decoration-color: var(--color-accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.45em;
+.line {
+  position: absolute;
+  inset: auto var(--space-3) 0.5rem;
+  height: 2px;
+  background: var(--color-accent);
 }
 
 .link[data-wide] {
@@ -96,6 +105,7 @@
 
 :global([data-theme="light"]) .moon {
   display: block;
+  color: var(--color-ink);
 }
 
 .footer {
@@ -159,7 +169,7 @@
 }
 
 @media (hover: hover) {
-  .link:hover {
+  .link:not([aria-current]):hover {
     text-decoration: underline;
     text-decoration-color: var(--color-accent);
     text-underline-offset: 0.45em;

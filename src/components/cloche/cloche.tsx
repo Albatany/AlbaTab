@@ -22,18 +22,23 @@ function randomIndex(n: number): number {
   return box[0] % n;
 }
 
-/** Bill roulette: names run past under the lid, the lid lifts, somebody pays. */
-export default function Cloche({
-  bill,
-  t,
-  onApply,
-  onClose,
-}: {
+interface Props {
   bill: Bill;
   t: Dict;
   onApply: (id: string) => void;
   onClose: () => void;
-}) {
+}
+
+/** Bill roulette: names run past under the lid, the lid lifts, somebody pays. */
+export default function Cloche({ open, ...props }: Props & { open: boolean }) {
+  return (
+    <Dialog open={open} onClose={props.onClose} label={props.t.cloche.title}>
+      <Round {...props} />
+    </Dialog>
+  );
+}
+
+function Round({ bill, t, onApply, onClose }: Props) {
   const { people } = bill;
   const [stake, setStake] = useState<(typeof STAKES)[number]>("bill");
   const [phase, setPhase] = useState<"closed" | "spinning" | "open">("closed");
@@ -62,7 +67,7 @@ export default function Cloche({
   }
 
   return (
-    <Dialog open onClose={onClose} label={t.cloche.title}>
+    <>
       <button
         type="button"
         className={`${u.icon} ${s.close}`}
@@ -129,6 +134,6 @@ export default function Cloche({
           </button>
         )}
       </div>
-    </Dialog>
+    </>
   );
 }

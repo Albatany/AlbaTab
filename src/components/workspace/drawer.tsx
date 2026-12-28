@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { Belang } from "@/components/brand/belang";
+import { GlidingBelang } from "@/components/brand/glide";
 import { Dialog } from "@/components/ui/dialog";
 import { Toaster } from "@/components/ui/toaster";
 import u from "@/components/ui/ui.module.css";
@@ -33,7 +33,7 @@ export function ReceiptDrawer({
   return (
     <>
       <div className={s.bar}>
-        <Belang shares={shares} size="thin" />
+        <GlidingBelang shares={shares} size="thin" />
         <div className={`shell ${s.barRow}`}>
           <p>
             <b className="figure" style={{ "--length": total.length } as CSSProperties}>
@@ -63,7 +63,7 @@ export function ReceiptDrawer({
         </button>
         {receipt}
         <div className={s.drawerActions}>{actions}</div>
-        {toaster}
+        {open && toaster}
       </Dialog>
       {!open && toaster}
     </>

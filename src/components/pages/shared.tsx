@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Pixel } from "@/components/brand/pixel";
 import { Receipt } from "@/components/receipt/receipt";
 import { Tilt } from "@/components/receipt/tilt";
 import { Toaster } from "@/components/ui/toaster";
@@ -27,6 +28,7 @@ export async function Shared({ locale, payload }: { locale: Locale; payload: unk
   if (!bill) {
     return (
       <div className={`shell ${s.message}`}>
+        <Pixel name="broken" scale={6} />
         <h1>{t.shared.brokenTitle}</h1>
         <p>{t.shared.brokenBody}</p>
         <div className={s.links}>{fresh}</div>

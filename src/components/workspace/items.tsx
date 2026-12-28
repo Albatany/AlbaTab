@@ -1,9 +1,11 @@
 "use client";
 
 import { ChevronDown, Plus } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { Pixel } from "@/components/brand/pixel";
 import { Chip, MoneyInput, Segmented, Stepper } from "@/components/ui/inputs";
+import { flow } from "@/components/ui/motion";
 import u from "@/components/ui/ui.module.css";
 import { guessCategory } from "@/lib/bill/category";
 import { MAX_PORTION } from "@/lib/bill/schema";
@@ -24,6 +26,8 @@ export function ItemsEditor(props: EditorProps) {
   const [optOut, setOptOut] = useState(false);
   const categories = optOut || bill.people.some((p) => p.skips.length > 0);
 
+  useEffect(() => flow(list.current), []);
+
   function add() {
     if (bill.items.length >= MAX_ITEMS) return;
     flushSync(() =>
@@ -34,7 +38,12 @@ export function ItemsEditor(props: EditorProps) {
 
   return (
     <>
-      {bill.items.length === 0 && <p className={u.help}>{t.items.empty}</p>}
+      {bill.items.length === 0 && (
+        <p className={s.empty}>
+          <Pixel name="plate" />
+          {t.items.empty}
+        </p>
+      )}
       <ul ref={list} className={s.items}>
         {bill.items.map((item, i) => (
           <ItemRow

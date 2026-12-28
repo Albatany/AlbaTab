@@ -1,7 +1,8 @@
 "use client";
 
 import { ChevronDown, Search, X } from "lucide-react";
-import { useId, useState } from "react";
+import { startTransition, useEffect, useId, useState } from "react";
+import { Coin } from "@/components/brand/pixel";
 import { Dialog } from "@/components/ui/dialog";
 import u from "@/components/ui/ui.module.css";
 import { COMMON, currencyLabel, currencyName, matchesCurrency } from "@/content/currencies";
@@ -48,10 +49,12 @@ function CurrencyPicker({ value, t, onChange }: Props) {
       <span className={u.select}>
         <button
           type="button"
+          className={s.currency}
           aria-haspopup="dialog"
           aria-label={`${t.details.currency}: ${label}`}
           onClick={() => setOpen(true)}
         >
+          <Coin currency={value} />
           {label}
         </button>
         <ChevronDown size={18} />
@@ -80,6 +83,12 @@ function CurrencyList({ value, t, onChange, onClose }: Props & { onClose: () => 
   const id = useId();
   const [query, setQuery] = useState("");
   const searching = query.trim() !== "";
+  /** The long tail follows once the dialog has come to rest, so it opens quickly on any phone. */
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => startTransition(() => setSettled(true)), 500);
+    return () => clearTimeout(timer);
+  }, []);
 
   // The chosen one leads, so it is on screen however far down the alphabet it is.
   const first = [...new Set([value, ...COMMON])];
@@ -91,7 +100,7 @@ function CurrencyList({ value, t, onChange, onClose }: Props & { onClose: () => 
     ? [[found.length ? t.details.found(found.length) : t.details.none, found]]
     : [
         [t.details.common, first],
-        [t.details.others, others],
+        [t.details.others, settled ? others : []],
       ];
 
   return (
@@ -128,6 +137,7 @@ function CurrencyList({ value, t, onChange, onClose }: Props & { onClose: () => 
               {codes.map((code) => (
                 <li key={code}>
                   <button type="button" aria-pressed={code === value} onClick={() => onChange(code)}>
+                    <Coin currency={code} />
                     {currencyName(code, t)}
                     <span>
                       {CURRENCIES[code].symbol !== code && `${CURRENCIES[code].symbol} `}

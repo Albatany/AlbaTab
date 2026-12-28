@@ -1,5 +1,7 @@
 "use client";
 
+import { Pixel } from "@/components/brand/pixel";
+import { flow } from "@/components/ui/motion";
 import { ChargesEditor, chargesSummary, Fold } from "@/components/workspace/charges";
 import type { EditorProps } from "@/components/workspace/editor";
 import { ModeEditor } from "@/components/workspace/mode-editor";
@@ -26,7 +28,10 @@ export function Lesson({ guide, locale }: { guide: Guide; locale: Locale }) {
   return (
     <section id={id} className={s.lesson}>
       <div className={s.prose}>
-        <h2>{guide.title}</h2>
+        <h2>
+          <Pixel name={id} />
+          {guide.title}
+        </h2>
         <p>{guide.lead}</p>
         <ol className={f.steps} data-playing={frame && ""}>
           {guide.steps.map((step, i) => (
@@ -50,10 +55,15 @@ export function Lesson({ guide, locale }: { guide: Guide; locale: Locale }) {
           <PlayButton t={t} frame={frame} play={play} stop={stop} />
         </header>
 
-        <div className={s.demoEditor} data-part onFocus={onFocus}>
+        <div ref={flow} className={s.demoEditor} data-part onFocus={onFocus}>
           {id !== "discount" && <ModeEditor {...editor} />}
           {id === "items" && (
-            <Fold heading="h4" title={t.charges.title} value={chargesSummary(editor)}>
+            <Fold
+              icon={<Pixel name="charges" />}
+              heading="h4"
+              title={t.charges.title}
+              value={chargesSummary(editor)}
+            >
               <ChargesEditor {...editor} />
             </Fold>
           )}

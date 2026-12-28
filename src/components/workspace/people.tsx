@@ -1,9 +1,10 @@
 "use client";
 
 import { ClipboardPaste, Plus } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Chip } from "@/components/ui/inputs";
+import { flow } from "@/components/ui/motion";
 import u from "@/components/ui/ui.module.css";
 import {
   addPeople,
@@ -30,6 +31,8 @@ export function PeopleEditor({ bill, t, update }: Omit<EditorProps, "result">) {
   const names = parseNames(text);
   const count = bill.people.length;
   const full = count >= MAX_PEOPLE;
+
+  useEffect(() => flow(list.current), []);
 
   /** Enter walks through the names and adds a person after the last one. */
   function next(index: number) {

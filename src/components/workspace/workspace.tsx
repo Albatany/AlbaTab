@@ -1,13 +1,16 @@
 "use client";
 
-import { ConciergeBell, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Hop } from "@/components/brand/hop";
+import { Coin, Pixel } from "@/components/brand/pixel";
 import { inOneStep } from "@/components/chrome/one-step";
 import { ReceiptActions } from "@/components/receipt/actions";
 import { Receipt } from "@/components/receipt/receipt";
 import { Tilt } from "@/components/receipt/tilt";
 import { ConfirmDialog } from "@/components/ui/dialog";
+import { flow } from "@/components/ui/motion";
 import { toast } from "@/components/ui/toaster";
 import u from "@/components/ui/ui.module.css";
 import { currencyLabel } from "@/content/currencies";
@@ -40,9 +43,10 @@ export function Workspace({
   children: ReactNode;
 }) {
   const t = getDict(locale);
-  const { bill, saveFailed, notice } = useWorkspace();
+  const { bill, saveFailed, notice, ready } = useWorkspace();
   const [resetting, setResetting] = useState(false);
-  const [cloche, setCloche] = useState(false);
+  /** `null` until it is asked for, because only then its code is loaded. */
+  const [cloche, setCloche] = useState<boolean | null>(null);
   const side = useRef<HTMLDivElement>(null);
   const result = computeBill(bill);
   const total = formatMoney(result.grandTotal, bill.currency);
@@ -53,10 +57,10 @@ export function Workspace({
   };
   const editor: EditorProps = { bill, result, t, update };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     // The saved bill is on screen now, see the script in the document head.
-    inOneStep((page) => delete page.saved);
-  }, []);
+    if (ready) inOneStep((page) => delete page.saved);
+  }, [ready]);
 
   useEffect(() => {
     if (!notice) return;
@@ -96,52 +100,77 @@ export function Workspace({
   return (
     <>
       <div className={`shell ${s.layout}`} data-workspace="">
-        <div className={s.editor}>
+        <div ref={flow} className={s.editor}>
           {children}
 
-          <section className={s.section}>
-            <h2>{t.people.title}</h2>
+          <section ref={flow} className={s.section}>
+            <h2>
+              <Hop on={bill.people.length}>
+                <Pixel name="people" />
+              </Hop>
+              {t.people.title}
+            </h2>
             <PeopleEditor {...editor} />
           </section>
 
-          <section className={s.section}>
-            <h2>{t.mode.title}</h2>
+          <section ref={flow} className={s.section}>
+            <h2>
+              <Hop on={bill.mode}>
+                <Pixel name={bill.mode} />
+              </Hop>
+              {t.mode.title}
+            </h2>
             <ModePicker {...editor} locale={locale} />
             <ModeEditor {...editor} />
           </section>
 
           <Fold
+            icon={<Pixel name="charges" />}
             title={t.charges.title}
             value={chargesSummary(editor)}
             startOpen={bill.mode === "items"}
           >
             <ChargesEditor {...editor} />
           </Fold>
-          <Fold title={t.settle.title} value={settled}>
+          <Fold icon={<Pixel name="settle" />} title={t.settle.title} value={settled}>
             <SettleEditor {...editor} />
           </Fold>
           <Fold
+            icon={<Pixel name="group" />}
             title={t.group.title}
             value={grouped ? t.group.count(grouped) : t.group.off}
           >
             <GroupEditor {...editor} />
           </Fold>
-          <Fold title={t.payment.title} value={payment || t.payment.off}>
+          <Fold
+            icon={<Pixel name="payment" />}
+            title={t.payment.title}
+            value={payment || t.payment.off}
+          >
             <PaymentEditor {...editor} />
           </Fold>
-          <Fold title={t.details.title} value={bill.title.trim() || currencyLabel(bill.currency, t)}>
+          <Fold
+            icon={
+              <Hop on={bill.currency}>
+                <Coin currency={bill.currency} />
+              </Hop>
+            }
+            title={t.details.title}
+            value={bill.title.trim() || currencyLabel(bill.currency, t)}
+          >
             <DetailsEditor {...editor} />
           </Fold>
 
           <div className={s.foot}>
+            <Pixel name="cloche" />
             <p>{t.cloche.teaser}</p>
             <button type="button" className={u.btn} onClick={() => setCloche(true)}>
-              <ConciergeBell size={18} />
               {t.cloche.open}
             </button>
           </div>
 
           <div className={s.foot}>
+            <Pixel name="hourglass" />
             <p data-off={saveFailed || undefined}>
               {saveFailed ? t.save.failed : `${t.save.saved}. ${t.save.ttl}`}
             </p>
@@ -167,7 +196,7 @@ export function Workspace({
 
       <ReceiptDrawer
         t={t}
-        shares={result.people.map((p) => p.share)}
+        shares={result.people.map((p) => (result.grandTotal ? p.share : 1))}
         total={total}
         note={perPerson ? `${perPerson} ${t.actions.perPerson}` : t.receipt.total}
         receipt={receipt}
@@ -185,8 +214,9 @@ export function Workspace({
         onClose={() => setResetting(false)}
       />
 
-      {cloche && (
+      {cloche !== null && (
         <Cloche
+          open={cloche}
           bill={bill}
           t={t}
           onClose={() => setCloche(false)}

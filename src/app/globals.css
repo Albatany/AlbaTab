@@ -40,6 +40,8 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --fast: 140ms;
   --slow: 420ms;
+  /* For whatever crosses a good part of the screen: it gathers speed first, then settles for long. */
+  --glide: 480ms cubic-bezier(0.25, 0.5, 0, 1);
 
   --z-bar: 10;
   --z-nav: 20;
@@ -168,6 +170,13 @@ h3 {
   overflow-wrap: break-word;
 }
 
+/* A heading with a pixel drawing in front of it */
+h2:has(svg) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
 p {
   text-wrap: pretty;
 }
@@ -265,6 +274,108 @@ svg {
   transition: none !important;
 }
 
+/* One page hands over to the next: the old one is gone quickly, the new one glides in from its side
+   of the menu while the header stays put. All that moves is a picture of the window, so nothing is
+   laid out again on the way, and a tap goes straight through to the new page. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition {
+  background: var(--color-bg);
+  pointer-events: none;
+}
+
+/* Named here and not in a module, which would scramble the name. */
+html:not([data-spreading]) body > header {
+  view-transition-name: header;
+}
+
+::view-transition-group(*) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.25, 0.5, 0, 1);
+}
+
+::view-transition-group(header) {
+  z-index: 1;
+}
+
+::view-transition-group(nav-line) {
+  z-index: 2;
+}
+
+::view-transition-old(header) {
+  display: none;
+}
+
+::view-transition-new(header) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  animation: page-out 120ms ease-in both;
+}
+
+::view-transition-new(root) {
+  --from: 0 1.25rem;
+  animation:
+    page-in 260ms ease-out 80ms both,
+    page-glide var(--glide) 80ms both;
+}
+
+:active-view-transition-type(forward)::view-transition-new(root) {
+  --from: 2.5rem 0;
+}
+
+:active-view-transition-type(back)::view-transition-new(root) {
+  --from: -2.5rem 0;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes page-glide {
+  from {
+    translate: var(--from);
+  }
+}
+
+/* A new theme spreads over the old one, header and all, from the button that was pressed. */
+[data-spreading]::view-transition-old(root) {
+  animation: none;
+}
+
+[data-spreading]::view-transition-new(root) {
+  animation: spread 640ms cubic-bezier(0.5, 0, 0.2, 1) both;
+  mix-blend-mode: normal;
+}
+
+@keyframes spread {
+  from {
+    clip-path: circle(0 at var(--spread));
+  }
+
+  to {
+    clip-path: circle(var(--reach) at var(--spread));
+  }
+}
+
+/* Set by motion.ts on a device that cannot keep up. */
+[data-calm]::view-transition-group(*),
+[data-calm]::view-transition-old(*),
+[data-calm]::view-transition-new(*) {
+  animation: none !important;
+}
+
 /* The calculator pins its total to the bottom of small screens. */
 @media (max-width: 63.99rem) {
   body:has([data-workspace]) {
@@ -286,5 +397,11 @@ svg {
     animation-iteration-count: 1 !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

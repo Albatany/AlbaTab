@@ -10,6 +10,9 @@ interface Toast {
   action?: { label: string; href?: string; run?: () => void };
 }
 
+/** A little longer than a message takes to leave, see ui.module.css. */
+const LEAVING = 300;
+
 let current: Toast | null = null;
 let count = 0;
 const listeners = new Set<() => void>();
@@ -41,6 +44,9 @@ const subscribe = (listener: () => void) => {
 export function Toaster({ closeLabel }: { closeLabel: string }) {
   const shown = useSyncExternalStore(subscribe, () => current, () => null);
   const [held, setHeld] = useState(false);
+  /** What is on screen: also a message on its way out. */
+  const [seen, setSeen] = useState(shown);
+  if (shown && shown !== seen) setSeen(shown);
 
   useEffect(() => {
     if (!shown || held) return;
@@ -48,19 +54,26 @@ export function Toaster({ closeLabel }: { closeLabel: string }) {
     return () => clearTimeout(timer);
   }, [shown, held]);
 
-  const action = shown?.action;
+  useEffect(() => {
+    if (shown) return;
+    const timer = setTimeout(() => setSeen(null), LEAVING);
+    return () => clearTimeout(timer);
+  }, [shown]);
+
+  const action = seen?.action;
   return (
     <div role="status">
-      {shown && (
+      {seen && (
         <div
-          key={shown.id}
+          key={seen.id}
           className={u.toast}
+          data-leaving={!shown || undefined}
           onPointerEnter={() => setHeld(true)}
           onPointerLeave={() => setHeld(false)}
           onFocus={() => setHeld(true)}
           onBlur={() => setHeld(false)}
         >
-          <p>{shown.text}</p>
+          <p>{seen.text}</p>
           {action?.href && (
             <a
               className={u.btn}

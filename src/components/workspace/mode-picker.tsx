@@ -3,6 +3,8 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useId, useState } from "react";
+import { Pixel } from "@/components/brand/pixel";
+import { flow, slide } from "@/components/ui/motion";
 import u from "@/components/ui/ui.module.css";
 import { setMode } from "@/lib/bill/state";
 import type { Mode } from "@/lib/calculator/types";
@@ -30,8 +32,13 @@ export function ModePicker({
   }
 
   return (
-    <div className={s.modes}>
-      <div className={`${u.seg} ${s.modeTabs}`} role="group" aria-label={t.mode.label}>
+    <div ref={flow} className={s.modes}>
+      <div
+        ref={slide}
+        className={`${u.seg} ${s.modeTabs}`}
+        role="group"
+        aria-label={t.mode.label}
+      >
         {BASIC.map((mode) => (
           <button
             key={mode}
@@ -58,6 +65,7 @@ export function ModePicker({
         {ADVANCED.map((mode) => (
           <li key={mode}>
             <button type="button" aria-pressed={bill.mode === mode} onClick={() => pick(mode)}>
+              <Pixel name={mode} />
               <b>{t.mode.names[mode]}</b>
               <span>{t.mode.hints[mode]}</span>
             </button>
