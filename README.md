@@ -6,7 +6,7 @@
 
 > Bagi tagihan makan bareng sampai rupiah terakhir. Hitung PB1, service charge, dan diskon, lalu kirim hasilnya ke WhatsApp. Gratis, tanpa login.
 
-AlbaTab is a restaurant bill splitter by Albatany. You add the people and the dishes, copy the tax and service charge from the receipt, and get shares that add up to exactly what the restaurant charged. There is no login, and the bill stays in the browser it was made in.
+AlbaTab is a restaurant bill splitter by Albatany. You add the people and the dishes, copy the tax and service charge from the receipt, and get shares that add up to exactly what the restaurant charged. There is no login, and the bill stays in the browser it was made in. Try it now!
 
 ## What it does
 
