@@ -6,12 +6,14 @@ import { flushSync } from "react-dom";
 import { Receipt } from "./receipt";
 import { toast } from "@/components/ui/toaster";
 import u from "@/components/ui/ui.module.css";
+import { Ornament } from "@/components/v2/ornament";
 import type { Bill, BillResult } from "@/lib/calculator/types";
 import { getDict, type Locale } from "@/lib/i18n";
 import { copyText } from "@/lib/share/clipboard";
 import { imageName, MAX_HEIGHT, renderPng, saveImage } from "@/lib/share/image";
 import { LinkTooLong, receiptLink } from "@/lib/share/link";
 import { whatsappText } from "@/lib/share/whatsapp";
+import { tap } from "@/lib/v2/haptics";
 import s from "./actions.module.css";
 
 /** wa.me carries the text in its address, so very long bills are only copied. */
@@ -43,6 +45,7 @@ export function ReceiptActions({
       return text;
     };
     const copied = await copyText(summary());
+    if (copied) tap("copy");
     const prefill = encodeURIComponent(text);
     toast(
       copied ? t.actions.copied : t.actions.copyFailed,
@@ -82,7 +85,7 @@ export function ReceiptActions({
         {t.actions.whatsapp}
       </button>
       <button type="button" className={u.btn} disabled={empty || drawing !== null} onClick={image}>
-        <ImageDown size={18} />
+        {drawing ? <Ornament size={18} waiting /> : <ImageDown size={18} />}
         {drawing ? t.actions.working : t.actions.image}
       </button>
       <button type="button" className={u.btn} disabled={empty} onClick={link}>

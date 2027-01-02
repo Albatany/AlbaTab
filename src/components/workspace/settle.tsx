@@ -2,6 +2,7 @@
 
 import { MoneyInput, Select, Switch } from "@/components/ui/inputs";
 import u from "@/components/ui/ui.module.css";
+import { QrisField } from "@/components/v2/qris";
 import { setPaidBy, updatePerson } from "@/lib/bill/state";
 import { nameOf, personName } from "@/lib/bill/summary";
 import { formatMoney } from "@/lib/calculator/money";
@@ -187,6 +188,7 @@ export function PaymentEditor({ bill, t, update }: Omit<EditorProps, "result">) 
         max={40}
         onChange={(holder) => patch({ holder })}
       />
+      <QrisField bill={bill} t={t} update={update} />
     </div>
   );
 }

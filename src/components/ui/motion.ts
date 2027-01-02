@@ -17,7 +17,7 @@ let late = 0;
  * The first three frames of a movement tell. A device that is late three times in a row is spared all
  * further movement. While the page is still loading every device is late, so that does not count.
  */
-function pace() {
+export function pace() {
   if (frames || performance.now() < 5_000) return;
   const start = performance.now();
   requestAnimationFrame(function next(now) {
@@ -75,6 +75,8 @@ export function flow(node: HTMLElement | null) {
   };
 
   const update = () => {
+    // The page is being left: what is gone already has no place to move to.
+    if (!node.isConnected) return;
     const before = boxes;
     const resized = node.offsetWidth !== width;
     const origin = place(node);

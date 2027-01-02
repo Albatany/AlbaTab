@@ -42,11 +42,8 @@
 }
 
 .head p {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 var(--space-4);
   color: var(--paper-muted);
+  text-wrap: balance;
 }
 
 .sum {
@@ -119,6 +116,12 @@
 .block > ul {
   display: grid;
   gap: var(--space-3);
+}
+
+.hint {
+  margin-top: calc(var(--space-2) * -1);
+  color: var(--paper-muted);
+  font-size: var(--text-xs);
 }
 
 .row {
@@ -204,6 +207,14 @@
   color: var(--paper-muted);
   font-size: var(--text-xs);
   text-align: center;
+}
+
+.foot .progress {
+  margin-bottom: var(--space-3);
+  color: var(--paper-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-wrap: balance;
 }
 
 /* Foil light, driven by <Tilt>. It sits inside the paper so the serrated edge clips it too. */

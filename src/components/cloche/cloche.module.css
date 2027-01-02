@@ -4,6 +4,11 @@
   right: var(--space-3);
 }
 
+/* The title never runs into the button beside it. */
+.close + h2 {
+  padding-right: var(--space-6);
+}
+
 .stage {
   position: relative;
   margin-block: var(--space-6) var(--space-3);

@@ -79,6 +79,9 @@
   --paper-muted: #645d52;
   --paper-rule: #cfc5b1;
   --paper-error: #8f3a24;
+  --paper-stamp: #8c1b2f;
+  /* The ground a scanner expects behind a code */
+  --paper-code: #ffffff;
   --paper-weave: rgb(120 98 52 / 0.045);
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .13 0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
   --paper-foil: rgb(214 184 122 / 0.34);

@@ -57,10 +57,11 @@ export function useFilm<Stage extends HTMLElement>(id: ExampleId, locale: Locale
   const running = reel !== null;
 
   function play() {
+    if (!stage.current) return;
     endOther();
     endOther = () => setReel(null);
     // Rows come and go while the hand works. Every part keeps its height, so nothing jumps.
-    for (const part of stage.current!.querySelectorAll<HTMLElement>("[data-part]")) {
+    for (const part of stage.current.querySelectorAll<HTMLElement>("[data-part]")) {
       part.style.minHeight = `${part.getBoundingClientRect().height}px`;
     }
     seen.current = true;
@@ -102,7 +103,7 @@ export function useFilm<Stage extends HTMLElement>(id: ExampleId, locale: Locale
       { rootMargin: "-12% 0px -30% 0px" },
     );
     const watch = () => {
-      const first = find(stage.current!, film(id, locale)[1].at);
+      const first = stage.current && find(stage.current, film(id, locale)[1].at);
       if (first) observer.observe(first);
     };
     // Keyboards and screen readers send none of these, and nothing should change under them.

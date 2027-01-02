@@ -8,9 +8,11 @@ import u from "@/components/ui/ui.module.css";
 import { personName } from "@/lib/bill/summary";
 import type { Bill } from "@/lib/calculator/types";
 import type { Dict } from "@/lib/i18n";
+import { tap } from "@/lib/v2/haptics";
+import { play } from "@/lib/v2/sfx";
 import s from "./cloche.module.css";
 
-const STAKES = ["bill", "tip", "fun"] as const;
+const STAKES = ["bill", "tip", "round", "fun"] as const;
 const TICKS = 24;
 
 /** Every name has exactly the same chance, which `% n` alone would not give. */
@@ -24,6 +26,8 @@ function randomIndex(n: number): number {
 
 interface Props {
   bill: Bill;
+  /** What rounding left over or short. Without any there is nothing to cover. */
+  surplus: number;
   t: Dict;
   onApply: (id: string) => void;
   onClose: () => void;
@@ -38,7 +42,7 @@ export default function Cloche({ open, ...props }: Props & { open: boolean }) {
   );
 }
 
-function Round({ bill, t, onApply, onClose }: Props) {
+function Round({ bill, surplus, t, onApply, onClose }: Props) {
   const { people } = bill;
   const [stake, setStake] = useState<(typeof STAKES)[number]>("bill");
   const [phase, setPhase] = useState<"closed" | "spinning" | "open">("closed");
@@ -49,18 +53,24 @@ function Round({ bill, t, onApply, onClose }: Props) {
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  function lift() {
+    setPhase("open");
+    tap("cloche");
+    play("cloche");
+  }
+
   function spin() {
     const winner = randomIndex(people.length);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShown(winner);
-      setPhase("open");
+      lift();
       return;
     }
     setPhase("spinning");
     // Runs through the names in order and slows down until it stops on the winner.
     const tick = (left: number) => {
       setShown((((winner - left) % people.length) + people.length) % people.length);
-      if (left === 0) timer.current = setTimeout(() => setPhase("open"), 420);
+      if (left === 0) timer.current = setTimeout(lift, 420);
       else timer.current = setTimeout(() => tick(left - 1), 45 + 210 * (1 - left / TICKS) ** 3);
     };
     tick(TICKS);
@@ -105,7 +115,10 @@ function Round({ bill, t, onApply, onClose }: Props) {
         <Segmented
           label={t.cloche.stake}
           value={stake}
-          options={STAKES.map((key) => [key, t.cloche.stakes[key]])}
+          options={STAKES.filter((key) => key !== "round" || surplus).map((key) => [
+            key,
+            t.cloche.stakes[key],
+          ])}
           onChange={setStake}
         />
       </div>

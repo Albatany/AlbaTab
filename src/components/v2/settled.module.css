@@ -1,0 +1,118 @@
+/* The line of a payer as a button: it looks the same and only answers to a pointer or a finger. */
+
+.row {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+/* The gaps between the lines belong to the target as well. */
+.row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--space-3) / -2) calc(var(--space-3) * -1);
+  border-radius: var(--radius);
+}
+
+.row:active {
+  opacity: 1;
+}
+
+.row:focus-visible {
+  outline: none;
+}
+
+.row:focus-visible::before {
+  outline: 2px solid var(--paper-foil-low);
+}
+
+@media (hover: hover) {
+  .row:hover::before {
+    background: var(--paper-foil);
+  }
+}
+
+/* A finger needs more room than a mouse: with the gaps, 44 pixels for each line. */
+@media (pointer: coarse) {
+  .row {
+    padding-block: 0.325rem;
+  }
+}
+
+/* Burgundy ink on ivory paper, next to the amount. A long name gives way to it. */
+.stamp {
+  display: none;
+  flex-shrink: 0;
+  /* Level with the amount, and without making the line any taller */
+  align-self: flex-start;
+  margin-block: calc(var(--space-1) * -1) calc(var(--space-2) * -1);
+  margin-left: auto;
+  padding: 0.1rem 0.45rem 0.15rem;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  color: var(--paper-stamp);
+  font: 800 var(--text-xs) / 1.3 var(--font-body);
+  opacity: 0.92;
+  transform: rotate(-7deg);
+  /* Rubber never prints quite evenly. */
+  mask-image: repeating-radial-gradient(
+    circle at 18% 130%,
+    var(--paper-ink) 0 8px,
+    color-mix(in srgb, var(--paper-ink) 38%, transparent) 9px,
+    var(--paper-ink) 10px 17px
+  );
+  mask-size: 200% 100%;
+  mix-blend-mode: multiply;
+}
+
+.stamp[data-on] {
+  display: block;
+}
+
+.row[data-hit] > .stamp[data-on] {
+  animation: hit 300ms both;
+}
+
+.row[data-hit][aria-pressed="true"] {
+  animation: give 160ms 110ms ease-out;
+}
+
+/* Down fast, squeezed for a moment, then let go. */
+@keyframes hit {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) scale(2.4);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+
+  40% {
+    opacity: 1;
+    transform: rotate(-7deg) scale(0.9);
+    animation-timing-function: ease-out;
+  }
+
+  65% {
+    transform: rotate(-7deg) scale(1.05);
+  }
+
+  100% {
+    opacity: 0.92;
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes give {
+  40% {
+    transform: translateY(2px);
+  }
+}
+
+:global([data-calm]) .row,
+:global([data-calm]) .row > .stamp {
+  animation: none;
+}

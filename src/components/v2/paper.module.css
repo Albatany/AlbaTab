@@ -1,0 +1,62 @@
+/* The receipt feeds out below the edge it hangs from. Nothing is cut off below or beside it, so its
+   shadow stays whole. */
+
+.slot[data-printing] {
+  animation: slot var(--time) 140ms backwards;
+}
+
+.slot[data-printing] > * {
+  animation: print var(--time) cubic-bezier(0.3, 0.55, 0.35, 1) 140ms backwards;
+}
+
+@keyframes slot {
+  from,
+  to {
+    clip-path: inset(0 -3rem -4rem);
+  }
+}
+
+@keyframes print {
+  from {
+    transform: translateY(-102%);
+  }
+}
+
+/* A torn-off receipt has teeth at both ends. */
+
+.torn {
+  position: fixed;
+  z-index: var(--z-toast);
+  transform-origin: 100% 0;
+  pointer-events: none;
+}
+
+.torn > article {
+  --tooth: 0.5rem;
+  mask:
+    conic-gradient(from 135deg at 50% 0, var(--paper-ink) 90deg, transparent 0) 50% 0 /
+      calc(2 * var(--tooth)) var(--tooth) repeat-x,
+    conic-gradient(from -45deg at 50% 100%, var(--paper-ink) 90deg, transparent 0) 50% 100% /
+      calc(2 * var(--tooth)) var(--tooth) repeat-x,
+    linear-gradient(var(--paper-ink), var(--paper-ink)) 0 50% / 100%
+      calc(100% - 2 * var(--tooth) + 1px) no-repeat;
+}
+
+.torn[data-held] {
+  top: 14vh;
+  right: 0;
+  left: 0;
+  width: min(100% - 2 * var(--space-5), var(--receipt));
+  margin-inline: auto;
+}
+
+.torn[data-held] > article {
+  animation: show 160ms ease-out backwards;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}

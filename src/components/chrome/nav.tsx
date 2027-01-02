@@ -6,6 +6,7 @@ import { useSyncExternalStore, ViewTransition, type MouseEvent, type ReactNode }
 import { Pixel } from "@/components/brand/pixel";
 import { still } from "@/components/ui/motion";
 import u from "@/components/ui/ui.module.css";
+import { SoundToggle } from "@/components/v2/sound-toggle";
 import { getDict, LANG_KEY, localePath, THEME_KEY, type Locale } from "@/lib/i18n";
 import flagEn from "./flag-gb.webp";
 import flagId from "./flag-id.webp";
@@ -123,6 +124,7 @@ export function Controls({ locale }: { locale: Locale }) {
           className={s.flag}
         />
       </a>
+      <SoundToggle t={t} />
       <button
         type="button"
         className={u.icon}

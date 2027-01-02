@@ -1,6 +1,7 @@
 import { itemsSubtotal } from "@/lib/calculator/compute";
 import { allocate, clampInt, CURRENCIES, FULL, MAX_AMOUNT, MAX_PRICE } from "@/lib/calculator/money";
 import type { Bill, CurrencyCode, Item, Mode, Person } from "@/lib/calculator/types";
+import { toggleSettled } from "@/lib/v2/settled";
 
 export const MIN_PEOPLE = 2;
 export const MAX_PEOPLE = 60;
@@ -139,7 +140,8 @@ export function applyNames(bill: Bill, names: readonly string[]): Bill {
 export function removePerson(bill: Bill, id: string): Bill {
   if (bill.people.length <= MIN_PEOPLE) return bill;
   return rebalance({
-    ...bill,
+    // Their id may go to the next person who joins, and a stamp must not.
+    ...(bill.settledByParticipantId?.[id] ? toggleSettled(bill, id) : bill),
     people: bill.people
       .filter((p) => p.id !== id)
       .map((p) => (p.paidBy === id ? { ...p, paidBy: null } : p)),

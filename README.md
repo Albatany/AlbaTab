@@ -14,6 +14,9 @@ AlbaTab is a restaurant bill splitter by Albatany. You add the people and the di
 - Handles service charge, PB1 and PPN, discounts with a maximum, parking, delivery and tips, in the order your receipt uses.
 - Works out who pays back whom when several people paid at the till, and merges a couple or family into one payment.
 - Shares the result as WhatsApp text, a PNG receipt or a read-only link.
+- Reads a receipt for you: paste an order from GoFood, GrabFood, ShopeeFood or a chat, or scan a photo of a paper one. You check every line before it joins the bill.
+- Stamps who has paid and counts what is still open, on the receipt, in the link and in the WhatsApp text.
+- Prints your QRIS on the receipt image, so friends can scan it straight from the group chat.
 - Explains every mode in a guide whose examples open in the calculator.
 - Speaks Indonesian and English, has a dark and a light theme, and supports all 154 national currencies in ISO 4217, searchable by country.
 
@@ -54,6 +57,7 @@ The list of who pays whom is the shortest possible for up to 12 people with an o
 | `src/lib/bill` | Validating and editing a bill |
 | `src/lib/storage` | Saving in the browser, with the 48-hour limit |
 | `src/lib/share` | WhatsApp text, links, PNG export and optional short links |
+| `src/lib/v2`, `src/components/v2` | Receipt import and photo reader, stamps, QRIS, paper movements, haptics and sounds |
 | `src/lib/i18n`, `src/content` | All text in both languages |
 | `src/lib/seo` | Metadata, structured data and social cards |
 | `src/components`, `src/app` | The interface and its routes |
@@ -61,6 +65,8 @@ The list of who pays whom is the shortest possible for up to 12 people with an o
 ## Where bills are kept
 
 A bill is saved in the visitor's own browser and deleted after 48 hours without use. A shared link carries the bill in the address itself (`/s?d=...`), so the site does not store it.
+
+Photos of receipts and the QRIS picture never leave the browser. The photo reader, [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0), is served by the site itself and only loads when somebody scans a photo. The QRIS picture is saved with the bill, deleted with it, and left out of every link.
 
 Short links are optional. Add a Redis database with a REST API, such as Upstash, and set the two variables from [`.env.example`](.env.example). Shared receipts then get a short address that stops working after 48 hours.
 

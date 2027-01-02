@@ -21,6 +21,8 @@ function compact(bill: Bill): object {
   return {
     ...trim(bill, createBill()),
     version: 1,
+    // Links are opened on a server, and this picture never leaves the device it was chosen on.
+    qrisDataUrl: undefined,
     people: bill.people.map((p) => ({
       id: p.id,
       ...trim(usesPercent ? p : { ...p, percent: 0, locked: false }, createPerson(p.id)),

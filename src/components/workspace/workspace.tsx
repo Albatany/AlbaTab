@@ -13,12 +13,16 @@ import { ConfirmDialog } from "@/components/ui/dialog";
 import { flow } from "@/components/ui/motion";
 import { toast } from "@/components/ui/toaster";
 import u from "@/components/ui/ui.module.css";
-import { currencyLabel } from "@/content/currencies";
+import { useEarlyTyping } from "@/components/v2/early-typing";
+import { Foil } from "@/components/v2/foil";
+import { ImportReceipt } from "@/components/v2/import-receipt";
+import { tearOff } from "@/components/v2/paper";
 import { createBill, isPristine, treatAll } from "@/lib/bill/state";
 import { nameOf } from "@/lib/bill/summary";
 import { computeBill } from "@/lib/calculator/compute";
 import { formatMoney } from "@/lib/calculator/money";
 import { getDict, type Locale } from "@/lib/i18n";
+import { toggleSettled } from "@/lib/v2/settled";
 import { ChargesEditor, chargesSummary, Fold } from "./charges";
 import { DetailsEditor } from "./details";
 import { ReceiptDrawer } from "./drawer";
@@ -57,9 +61,11 @@ export function Workspace({
   };
   const editor: EditorProps = { bill, result, t, update };
 
+  useEarlyTyping(ready);
   useLayoutEffect(() => {
-    // The saved bill is on screen now, see the script in the document head.
-    if (ready) inOneStep((page) => delete page.saved);
+    // The saved bill is on screen now, see the script in the document head. Without one there is
+    // nothing to bring in, and styling the whole page again would only slow down a first visit.
+    if (ready && "saved" in document.documentElement.dataset) inOneStep((page) => delete page.saved);
   }, [ready]);
 
   useEffect(() => {
@@ -83,14 +89,22 @@ export function Workspace({
     shares.length > 1 && new Set(shares).size === 1 ? formatMoney(shares[0], bill.currency) : "";
   const receipt = (
     <Tilt>
-      <Receipt bill={bill} result={result} t={t} />
+      <Receipt
+        bill={bill}
+        result={result}
+        t={t}
+        onSettle={(id) => update((b) => toggleSettled(b, id))}
+      />
+      <Foil />
     </Tilt>
   );
   const actions = (
     <ReceiptActions bill={bill} result={result} locale={locale} shortLinks={shortLinks} />
   );
   const grouped = bill.people.filter((p) => p.paidBy).length;
-  const payment = [bill.payment.method, bill.payment.number].filter(Boolean).join(" ");
+  const payment =
+    [bill.payment.method, bill.payment.number].filter(Boolean).join(" ") ||
+    (bill.qrisDataUrl && t.qris.title);
   const money = (amount: number) => formatMoney(Math.abs(amount), bill.currency);
   const { delta = 0, transfers = [], paid = 0 } = result.settlement ?? {};
   let settled = t.settle.off;
@@ -102,6 +116,16 @@ export function Workspace({
       <div className={`shell ${s.layout}`} data-workspace="">
         <div ref={flow} className={s.editor}>
           {children}
+
+          <section className={s.section}>
+            <h2>
+              <Hop on={bill.currency}>
+                <Coin currency={bill.currency} />
+              </Hop>
+              {t.details.title}
+            </h2>
+            <DetailsEditor {...editor} />
+          </section>
 
           <section ref={flow} className={s.section}>
             <h2>
@@ -121,6 +145,7 @@ export function Workspace({
               {t.mode.title}
             </h2>
             <ModePicker {...editor} locale={locale} />
+            {bill.mode === "items" && <ImportReceipt {...editor} />}
             <ModeEditor {...editor} />
           </section>
 
@@ -148,17 +173,6 @@ export function Workspace({
             value={payment || t.payment.off}
           >
             <PaymentEditor {...editor} />
-          </Fold>
-          <Fold
-            icon={
-              <Hop on={bill.currency}>
-                <Coin currency={bill.currency} />
-              </Hop>
-            }
-            title={t.details.title}
-            value={bill.title.trim() || currencyLabel(bill.currency, t)}
-          >
-            <DetailsEditor {...editor} />
           </Fold>
 
           <div className={s.foot}>
@@ -210,7 +224,10 @@ export function Workspace({
         yes={t.save.resetYes}
         no={t.save.cancel}
         danger
-        onYes={() => openBill(createBill())}
+        onYes={() => {
+          tearOff(side.current!.querySelector("article"));
+          openBill(createBill());
+        }}
         onClose={() => setResetting(false)}
       />
 
@@ -218,6 +235,7 @@ export function Workspace({
         <Cloche
           open={cloche}
           bill={bill}
+          surplus={result.surplus}
           t={t}
           onClose={() => setCloche(false)}
           onApply={(id) => {

@@ -1,0 +1,92 @@
+/* Two cut-outs with a band of light behind each. Only the bands move, so nothing is painted again.
+   Without a pointer or a tilt there is no light, and the receipt looks as it always did. */
+
+.foil {
+  position: absolute;
+  inset: 0;
+  opacity: var(--lit, 0);
+  pointer-events: none;
+  transition: opacity var(--slow) var(--ease);
+}
+
+.frame,
+.crest {
+  position: absolute;
+  overflow: clip;
+}
+
+/* A hairline just inside the edge, above the teeth */
+.frame {
+  inset: 0.625rem 0.625rem 1.125rem;
+  padding: 1.5px;
+  border-radius: 1px;
+  mask:
+    linear-gradient(var(--paper-ink), var(--paper-ink)) content-box,
+    linear-gradient(var(--paper-ink), var(--paper-ink));
+  mask-composite: exclude;
+}
+
+/* The ring of the large seal, see seal.module.css and the head of the receipt */
+.crest {
+  top: var(--space-6);
+  left: calc(50% - 3.375rem);
+  width: 6.75rem;
+  height: 6.75rem;
+  border-radius: 50%;
+  mask: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--paper-ink) 16%, transparent) calc(100% - 2.5px),
+    var(--paper-ink) calc(100% - 2px)
+  );
+}
+
+.frame > span,
+.crest > span {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    var(--paper-foil-high) 44%,
+    var(--paper) 50%,
+    var(--paper-foil-high) 56%,
+    transparent 66%
+  );
+  transform: translate(calc(var(--x, 0) * 34%), calc(var(--y, 0) * 12%));
+  transition: transform 260ms ease-out;
+}
+
+/* A phone that cannot tell how it is held: the light passes once, after the paper has come out. */
+@media (hover: none) {
+  .foil {
+    animation: glow 1.5s 700ms ease-in-out;
+  }
+
+  .frame > span,
+  .crest > span {
+    animation: pass 1.5s 700ms ease-in-out;
+  }
+}
+
+@keyframes glow {
+  20%,
+  75% {
+    opacity: 1;
+  }
+}
+
+@keyframes pass {
+  from {
+    transform: translateX(-45%);
+  }
+
+  to {
+    transform: translateX(45%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foil {
+    display: none;
+  }
+}

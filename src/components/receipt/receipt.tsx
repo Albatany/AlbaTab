@@ -10,26 +10,32 @@ import {
 import { formatMoney } from "@/lib/calculator/money";
 import type { Bill, BillResult } from "@/lib/calculator/types";
 import type { Dict } from "@/lib/i18n";
-import { GlidingAmount, GlidingBelang } from "@/components/brand/glide";
+import { dueOf, progressOf } from "@/lib/v2/settled";
+import { GlidingBelang } from "@/components/brand/glide";
 import { Pixel } from "@/components/brand/pixel";
 import { Seal } from "@/components/brand/seal";
+import { PaymentBox } from "@/components/v2/payment-box";
+import { RollingCurrency } from "@/components/v2/rolling-currency";
+import { SettledRow } from "@/components/v2/settled";
 import s from "./receipt.module.css";
 
 /**
- * The printed bill, shared by the server, the workspace and the PNG. Only its total and its stripes
+ * The printed bill, shared by the server, the workspace and the PNG. Only its amounts and its stripes
  * move, and never on a fresh copy, so what goes into the PNG is final from the start.
- * `short` leaves out what each person ordered.
+ * `short` leaves out what each person ordered, `onSettle` lets people be stamped as settled.
  */
 export function Receipt({
   bill,
   result,
   t,
   short,
+  onSettle,
 }: {
   bill: Bill;
   result: BillResult;
   t: Dict;
   short?: boolean;
+  onSettle?: (id: string) => void;
 }) {
   const money = (amount: number) => formatMoney(amount, bill.currency);
   const charges = chargeLines(bill, result, t);
@@ -37,6 +43,7 @@ export function Receipt({
   const transfers = result.settlement?.transfers ?? [];
   const { method, number, holder } = bill.payment;
   const empty = result.grandTotal === 0;
+  const progress = progressOf(bill, result);
 
   return (
     <article className={s.paper} aria-label={t.receipt.label}>
@@ -44,9 +51,11 @@ export function Receipt({
         <Seal size="large" />
         <h2>{bill.title.trim() || t.receipt.untitled}</h2>
         <p>
-          {date && <span>{date}</span>}
-          <span>{t.people.count(bill.people.length)}</span>
-          <span>{t.mode.names[bill.mode]}</span>
+          {[date, t.receipt.people(bill.people.length), t.mode.names[bill.mode]]
+            .filter(Boolean)
+            // A narrow receipt breaks the line after a comma, never inside "2 Januari 2027".
+            .map((part) => part.replaceAll(" ", "\u00a0"))
+            .join(", ")}
         </p>
       </header>
 
@@ -66,7 +75,7 @@ export function Receipt({
         <div className={s.total}>
           <dt>{t.receipt.total}</dt>
           <dd>
-            <GlidingAmount value={result.grandTotal} currency={bill.currency} />
+            <RollingCurrency>{money(result.grandTotal)}</RollingCurrency>
           </dd>
         </div>
       </dl>
@@ -82,21 +91,32 @@ export function Receipt({
 
           <section className={s.block}>
             <h3>{t.receipt.each}</h3>
+            {onSettle && !progress.done && progress.of > 0 && <p className={s.hint}>{t.settled.hint}</p>}
             <ul>
               {payableLines(bill, result, t).map((payable) => {
                 const alone = payable.others.length === 0;
+                const due = dueOf(result, payable.id) > 0;
                 const note = alone
                   ? noteOf(bill, result, payable.members[0].index, t)
                   : t.receipt.paysFor(payable.others.map((id) => nameOf(bill, id, t)).join(", "));
                 return (
                   <li key={payable.id}>
-                    <p className={s.row}>
-                      <span>
-                        <b>{payable.name}</b>
-                        {note && <small>{note}</small>}
-                      </span>
-                      <b className={s.sum}>{money(payable.total)}</b>
-                    </p>
+                    <SettledRow
+                      className={s.row}
+                      name={
+                        <span>
+                          <b>{payable.name}</b>
+                          {note && <small>{note}</small>}
+                        </span>
+                      }
+                      settled={due && Boolean(bill.settledByParticipantId?.[payable.id])}
+                      stamp={t.settled.stamp}
+                      onToggle={onSettle && due ? () => onSettle(payable.id) : undefined}
+                    >
+                      <b className={s.sum}>
+                        <RollingCurrency>{money(payable.total)}</RollingCurrency>
+                      </b>
+                    </SettledRow>
                     {(short ? [] : payable.members).map((member) => {
                       const own = noteOf(bill, result, member.index, t);
                       return (
@@ -161,24 +181,33 @@ export function Receipt({
             </section>
           )}
 
-          {(method || number || holder) && (
+          {(method || number || holder || bill.qrisDataUrl) && (
             <section className={s.block}>
               <h3>{t.receipt.payTo}</h3>
-              <p className={s.pay}>
-                {method && <span>{method}</span>}
-                {number && <b className={s.sum}>{number}</b>}
-                {holder && (
-                  <span>
-                    {t.payment.holderShort} {holder}
-                  </span>
+              <PaymentBox picture={bill.qrisDataUrl} t={t}>
+                {(method || number || holder) && (
+                  <p className={s.pay}>
+                    {method && <span>{method}</span>}
+                    {number && <b className={s.sum}>{number}</b>}
+                    {holder && (
+                      <span>
+                        {t.payment.holderShort} {holder}
+                      </span>
+                    )}
+                  </p>
                 )}
-              </p>
+              </PaymentBox>
             </section>
           )}
         </>
       )}
 
       <footer className={s.foot}>
+        {progress.done > 0 && (
+          <p className={s.progress}>
+            {t.settled.progress(progress.done, progress.of, money(progress.left))}
+          </p>
+        )}
         <p>{t.receipt.thanks}</p>
         <p>© Albatany 2026</p>
       </footer>

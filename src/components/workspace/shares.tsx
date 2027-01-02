@@ -4,6 +4,7 @@ import { Lock, LockOpen, Scale } from "lucide-react";
 import { useRef, type CSSProperties } from "react";
 import { DecimalInput } from "@/components/ui/inputs";
 import u from "@/components/ui/ui.module.css";
+import { RollingCurrency } from "@/components/v2/rolling-currency";
 import { MAX_WEIGHT } from "@/lib/bill/schema";
 import { rebalance, setPercent, sharers, toggleLock, updatePerson } from "@/lib/bill/state";
 import { formatPercent, personName } from "@/lib/bill/summary";
@@ -41,7 +42,9 @@ export function PercentEditor(props: EditorProps) {
             <li key={person.id} className={s.percent}>
               <p className={s.who}>
                 <span>{name}</span>
-                <span className="figure">{amountOf(props, person.id)}</span>
+                <span className="figure">
+                  <RollingCurrency>{amountOf(props, person.id)}</RollingCurrency>
+                </span>
               </p>
               <input
                 type="range"
@@ -123,7 +126,9 @@ export function WeightEditor(props: EditorProps) {
               <span>
                 {name} <small className="figure">{formatPercent(effective[i], t)}</small>
               </span>
-              <span className="figure">{amountOf(props, person.id)}</span>
+              <span className="figure">
+                <RollingCurrency>{amountOf(props, person.id)}</RollingCurrency>
+              </span>
             </p>
             <div className={u.seg} role="group" aria-label={name}>
               {WEIGHTS.map((weight) => {

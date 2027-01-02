@@ -43,7 +43,10 @@ export function Dialog({
       ref={ref}
       className={className}
       aria-label={label}
-      onClose={onClose}
+      onClose={(event) => {
+        // The browser reports this a little late. By then somebody may have opened it again.
+        if (!event.currentTarget.open) onClose();
+      }}
       onCancel={(event) => {
         event.preventDefault();
         onClose();

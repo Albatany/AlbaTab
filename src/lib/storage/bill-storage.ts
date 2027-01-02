@@ -1,5 +1,6 @@
 import { sanitizeBill } from "@/lib/bill/schema";
 import type { Bill } from "@/lib/calculator/types";
+import { restoreQris } from "@/lib/v2/qris";
 
 export const STORAGE_KEY = "albatab:bill";
 export const TTL_MS = 48 * 60 * 60 * 1000;
@@ -32,7 +33,7 @@ export function loadBill(store: Store, now: number): LoadResult {
     state?: unknown;
   } | null;
   const lastActiveAt = saved?.lastActiveAt;
-  const bill = saved?.version === 1 ? sanitizeBill(saved.state) : null;
+  const bill = saved?.version === 1 ? restoreQris(sanitizeBill(saved.state), saved.state) : null;
 
   let status: "expired" | "corrupt" | null = null;
   if (!bill || typeof lastActiveAt !== "number" || !Number.isFinite(lastActiveAt)) status = "corrupt";

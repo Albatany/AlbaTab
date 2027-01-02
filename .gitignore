@@ -18,3 +18,7 @@ next-env.d.ts
 
 # Private working notes
 /code.md
+/prompt-v2.md
+
+# Only needed where the site is deployed from
+/.vercelignore

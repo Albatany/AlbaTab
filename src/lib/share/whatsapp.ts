@@ -10,6 +10,7 @@ import {
 import { formatMoney } from "@/lib/calculator/money";
 import type { Bill, BillResult } from "@/lib/calculator/types";
 import type { Dict } from "@/lib/i18n";
+import { dueOf, progressOf } from "@/lib/v2/settled";
 
 /** WhatsApp turns these characters into formatting, and broken emoji halves crash URL encoding. */
 const plain = (text: string) => text.replace(/[*_~`\p{Cs}]/gu, "").trim();
@@ -33,10 +34,15 @@ export function whatsappText(bill: Bill, result: BillResult, t: Dict, link?: str
   ]);
 
   const shares = [bold(t.receipt.each)];
+  const progress = progressOf(bill, result);
+  const mark = (id: string) =>
+    progress.done && dueOf(result, id) ? (bill.settledByParticipantId?.[id] ? "✅ " : "⏳ ") : "";
   for (const payable of payableLines(bill, result, t)) {
     const others = payable.others.map((id) => plain(nameOf(bill, id, t))).join(", ");
     const note = others ? t.receipt.paysFor(others) : noteOf(bill, result, payable.members[0].index, t);
-    shares.push(`${plain(payable.name)}${note && ` (${note})`}: ${bold(money(payable.total))}`);
+    shares.push(
+      `${mark(payable.id)}${plain(payable.name)}${note && ` (${note})`}: ${bold(money(payable.total))}`,
+    );
     for (const member of payable.members) {
       const details = itemsOf(bill, result, member.index, t)
         .map((line) => `${plain(line.label)} ${money(line.amount)}`)
@@ -57,6 +63,7 @@ export function whatsappText(bill: Bill, result: BillResult, t: Dict, link?: str
     shares.push(`${t.receipt.rounding}: ${sign}${money(result.surplus)}`);
   }
   blocks.push(shares);
+  if (progress.done) blocks.push([t.settled.progress(progress.done, progress.of, money(progress.left))]);
 
   if (result.settlement?.transfers.length) {
     blocks.push([

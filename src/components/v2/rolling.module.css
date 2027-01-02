@@ -1,0 +1,30 @@
+/* The wheels lie exactly over the amount they show, one line high and aligned to the right. */
+
+.amount {
+  position: relative;
+  display: inline-block;
+}
+
+.amount[data-rolling] > :first-child {
+  opacity: 0;
+}
+
+.wheels {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  overflow: clip;
+  text-align: center;
+}
+
+.wheels > span {
+  flex-shrink: 0;
+  height: 100%;
+}
+
+/* Ten digits below each other, turned by rolling-currency.tsx */
+.wheels > span > span {
+  display: block;
+  white-space: pre;
+}

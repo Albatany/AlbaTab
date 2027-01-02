@@ -88,6 +88,10 @@ export interface Bill {
   /** Multi-payer settlement layer on or off. */
   settle: boolean;
   payment: { method: string; number: string; holder: string };
+  /** Who has settled up. Missing while nobody has, as in every bill saved by the first version. */
+  settledByParticipantId?: Record<string, true>;
+  /** A picture of the payer's QRIS. It stays on this device, see `compact` in codec.ts. */
+  qrisDataUrl?: string;
 }
 
 export interface PersonResult {

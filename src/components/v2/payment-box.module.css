@@ -1,0 +1,28 @@
+/* A double line in the gold of the seal, and the code on plain white */
+
+.box {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--paper-foil-low);
+  outline: 1px solid var(--paper-foil-high);
+  outline-offset: -5px;
+  text-align: center;
+}
+
+.code {
+  width: min(100%, 18rem);
+  max-height: 27rem;
+  padding: var(--space-2);
+  background: var(--paper-code);
+  object-fit: contain;
+}
+
+.box > p {
+  justify-content: center;
+}
+
+.box > p:first-of-type {
+  color: var(--paper-muted);
+}

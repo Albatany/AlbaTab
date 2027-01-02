@@ -4,6 +4,8 @@ import { GlidingBelang } from "@/components/brand/glide";
 import { Dialog } from "@/components/ui/dialog";
 import { Toaster } from "@/components/ui/toaster";
 import u from "@/components/ui/ui.module.css";
+import { PaperFeed } from "@/components/v2/paper";
+import { RollingCurrency } from "@/components/v2/rolling-currency";
 import type { Dict } from "@/lib/i18n";
 import s from "./workspace.module.css";
 
@@ -37,7 +39,7 @@ export function ReceiptDrawer({
         <div className={`shell ${s.barRow}`}>
           <p>
             <b className="figure" style={{ "--length": total.length } as CSSProperties}>
-              {total}
+              <RollingCurrency>{total}</RollingCurrency>
             </b>
             <span>{note}</span>
           </p>
@@ -61,7 +63,7 @@ export function ReceiptDrawer({
         >
           <X size={22} />
         </button>
-        {receipt}
+        <PaperFeed>{receipt}</PaperFeed>
         <div className={s.drawerActions}>{actions}</div>
         {open && toaster}
       </Dialog>

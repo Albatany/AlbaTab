@@ -5,6 +5,7 @@ import { Receipt } from "@/components/receipt/receipt";
 import { Tilt } from "@/components/receipt/tilt";
 import { Toaster } from "@/components/ui/toaster";
 import u from "@/components/ui/ui.module.css";
+import { Foil } from "@/components/v2/foil";
 import { payableLines } from "@/lib/bill/summary";
 import { computeBill } from "@/lib/calculator/compute";
 import { formatMoney } from "@/lib/calculator/money";
@@ -46,6 +47,7 @@ export async function Shared({ locale, payload }: { locale: Locale; payload: unk
       <div className={s.sharedReceipt}>
         <Tilt>
           <Receipt bill={bill} result={computeBill(bill)} t={t} />
+          <Foil />
         </Tilt>
       </div>
       <div className={s.links}>

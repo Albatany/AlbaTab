@@ -520,6 +520,15 @@ details[open] > summary > .chevron {
   gap: var(--space-5);
 }
 
+/* Occasion and currency: side by side where both fit on one line, and equally tall */
+.section > .fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.section > .fields .currency {
+  padding-block: calc(var(--space-2) - 1px);
+}
+
 .percentField {
   display: flex;
   flex-wrap: wrap;
@@ -692,7 +701,7 @@ dialog.currencies[open] {
   white-space: nowrap;
 }
 
-.barRow span {
+.barRow p > span {
   color: var(--color-muted);
   font-size: var(--text-xs);
   line-height: 1.3;

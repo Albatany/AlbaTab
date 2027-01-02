@@ -1,5 +1,6 @@
 import { clampInt, CURRENCIES, FULL, MAX_AMOUNT, MAX_PRICE, MAX_QTY } from "@/lib/calculator/money";
 import { TAX_BASES, type Bill, type Category, type Person } from "@/lib/calculator/types";
+import { readSettled } from "@/lib/v2/settled";
 import {
   clip,
   createBill,
@@ -131,6 +132,7 @@ export function sanitizeBill(input: unknown): Bill | null {
       number: text(payment.number, 40),
       holder: text(payment.holder, 40),
     },
+    ...readSettled(input.settledByParticipantId, ids),
   };
   // Share links leave out percentages that do not count, so those start from an even split again.
   return people.some((p) => p.percent) ? bill : rebalance(bill);

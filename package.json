@@ -19,17 +19,20 @@
     "lucide-react": "^1.96.0",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
     "@fontsource/cormorant-garamond": "^5",
     "@fontsource/jetbrains-mono": "^5",
     "@fontsource/plus-jakarta-sans": "^5",
+    "@tesseract.js-data/ind": "^1.0.0",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "tesseract.js-core": "^7.0.0",
     "typescript": "^5",
     "vitest": "^5.1.2"
   }
